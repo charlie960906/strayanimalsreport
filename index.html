@@ -21,6 +21,11 @@
           var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
           document.documentElement.setAttribute('data-theme', t);
           if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+          if (localStorage.getItem('strayhome-lang') === 'en') {
+            document.documentElement.classList.add('i18n-pending');
+            document.documentElement.lang = 'en';
+            setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 2500);
+          }
         } catch (e) {}
       })();
     </script>

@@ -1,6 +1,7 @@
 // Lucide 圖示由 HTML 以 CDN <script> 載入
 const { createIcons, icons } = window.lucide;
 import { SITE_CONFIG } from './config.js';
+import { isEnglish, toggleLang } from './i18n.js';
 
 const THEME_STORAGE_KEY = 'strayhome-theme';
 
@@ -224,6 +225,10 @@ export function initPageShell({ activePage = '' } = {}) {
           </nav>
 
           <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" data-lang-toggle lang="${isEnglish ? 'zh-Hant' : 'en'}" aria-label="${isEnglish ? '切換為中文' : 'Switch to English'}" title="${isEnglish ? '切換為中文' : 'Switch to English'}" class="btn btn-ghost btn-sm shrink-0 px-2 font-semibold">
+              <i data-lucide="languages" class="w-4 h-4"></i>
+              <span>${isEnglish ? '中文' : 'EN'}</span>
+            </button>
             <button type="button" data-theme-toggle aria-label="切換深淺色模式" class="btn btn-ghost btn-sm btn-square shrink-0"></button>
             <a href="report-found.html" class="btn btn-primary btn-sm whitespace-nowrap shrink-0 hidden sm:inline-flex">通報發現</a>
             <button type="button" id="mobile-menu-toggle" aria-label="開啟選單" aria-expanded="false" class="btn btn-ghost btn-sm btn-square lg:hidden shrink-0">
@@ -335,6 +340,9 @@ export function initPageShell({ activePage = '' } = {}) {
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', toggleTheme);
   });
+  document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
+    btn.addEventListener('click', toggleLang);
+  });
 
   updateThemeButtonVisuals();
   initIcons();
@@ -356,6 +364,7 @@ export function renderReportCard(item) {
           <span>${escapeHtml(item.animalType)}</span>
           <span aria-hidden="true">·</span>
           <span>${escapeHtml(item.city || '未填縣市')}</span>
+          ${item.machineTranslated ? '<span class="ml-auto badge badge-ghost badge-sm whitespace-nowrap" title="由英文自動翻譯">自動翻譯</span>' : ''}
         </div>
         <h3 class="font-display text-lg font-bold text-base-content line-clamp-1">${escapeHtml(item.name)}</h3>
         <p class="text-sm text-base-content/75 mt-2 line-clamp-2 flex-1">

@@ -1,6 +1,7 @@
 // Chart.js 由 HTML 以 CDN <script> 載入
 const Chart = window.Chart;
 import { isDarkTheme } from './theme.js';
+import { t } from './i18n.js';
 
 const activeCharts = new Map();
 
@@ -50,10 +51,12 @@ export function renderBarChart(canvasId, { labels, datasets, horizontal = false,
   const canvas = document.getElementById(canvasId);
   if (!canvas) return null;
   destroyChart(canvasId);
+  labels = labels.map((l) => t(l));
 
   const theme = getChartThemeColors();
   const formattedDatasets = datasets.map((ds, idx) => ({
     ...ds,
+    label: t(ds.label),
     backgroundColor: ds.backgroundColor || theme.palette[idx % theme.palette.length],
     borderRadius: 6,
     maxBarThickness: 36,
@@ -100,6 +103,7 @@ export function renderDoughnutChart(canvasId, { labels, data, colors }) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return null;
   destroyChart(canvasId);
+  labels = labels.map((l) => t(l));
 
   const theme = getChartThemeColors();
   const chart = new Chart(canvas, {
@@ -141,6 +145,7 @@ export function renderLineChart(canvasId, { labels, datasets }) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return null;
   destroyChart(canvasId);
+  labels = labels.map((l) => t(l));
 
   const theme = getChartThemeColors();
   const formattedDatasets = datasets.map((ds, idx) => {
@@ -152,6 +157,7 @@ export function renderLineChart(canvasId, { labels, datasets }) {
       pointHoverRadius: 6,
       borderWidth: 2.5,
       ...ds,
+      label: t(ds.label),
       borderColor: color,
       backgroundColor: ds.backgroundColor || `${color}24`,
     };

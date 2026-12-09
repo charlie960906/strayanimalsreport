@@ -181,3 +181,8 @@ table.dataTable tbody td {
     scroll-behavior: auto !important;
   }
 }
+
+/* 英文模式：翻譯完成前先隱藏，避免閃現中文 */
+html.i18n-pending body {
+  visibility: hidden;
+}

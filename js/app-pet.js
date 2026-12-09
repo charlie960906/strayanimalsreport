@@ -208,6 +208,17 @@ function renderCommunityPet(item) {
             <dt class="text-base-content/65">外觀特徵</dt>
             <dd class="col-span-2 leading-relaxed">${escapeHtml(item.features || '未提供特徵描述')}</dd>
           </div>
+          ${
+            item.machineTranslated
+              ? `<div class="py-3 grid grid-cols-3 gap-3">
+            <dt class="text-base-content/65">英文原文</dt>
+            <dd class="col-span-2 text-xs text-base-content/70 leading-relaxed space-y-1">
+              <p class="font-medium">以上內容由英文自動翻譯，原文如下：</p>
+              ${Object.values(item.original).map((v) => `<p lang="en">${escapeHtml(v)}</p>`).join('')}
+            </dd>
+          </div>`
+              : ''
+          }
           <div class="py-3 grid grid-cols-3 gap-3">
             <dt class="text-base-content/65">聯絡方式</dt>
             <dd class="col-span-2 text-base-content/70">依個人資料保護原則，通報人／飼主聯絡方式不公開顯示。</dd>

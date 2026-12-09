@@ -3,6 +3,7 @@ const $ = window.jQuery;
 const DataTable = window.DataTable;
 import { fetchAnimalNews } from './data.js';
 import { initPageShell, initIcons, escapeHtml, formatDateTime, renderErrorAlert } from './theme.js';
+import { t } from './i18n.js';
 
 initPageShell({ activePage: 'news.html' });
 
@@ -76,17 +77,17 @@ function renderDataTable() {
     pageLength: 15,
     lengthMenu: [10, 15, 25, 50],
     language: {
-      search: '搜尋新聞：',
-      lengthMenu: '每頁顯示 _MENU_ 則',
-      info: '顯示第 _START_ 至 _END_ 則，共 _TOTAL_ 則新聞',
-      infoEmpty: '目前無符合條件之新聞',
-      infoFiltered: '（從 _MAX_ 則中篩選）',
-      zeroRecords: '查無符合關鍵字的新聞文章',
+      search: t('搜尋新聞：'),
+      lengthMenu: t('每頁顯示 _MENU_ 則'),
+      info: t('顯示第 _START_ 至 _END_ 則，共 _TOTAL_ 則新聞'),
+      infoEmpty: t('目前無符合條件之新聞'),
+      infoFiltered: t('（從 _MAX_ 則中篩選）'),
+      zeroRecords: t('查無符合關鍵字的新聞文章'),
       paginate: {
-        first: '第一頁',
-        last: '最後一頁',
-        next: '下一頁',
-        previous: '上一頁',
+        first: t('第一頁'),
+        last: t('最後一頁'),
+        next: t('下一頁'),
+        previous: t('上一頁'),
       },
     },
   });

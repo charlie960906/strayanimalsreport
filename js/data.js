@@ -1,3 +1,4 @@
+import { localizeReportItems } from './translate.js';
 import { GOOGLE_SHEETS, GOOGLE_FORMS, NEWS_API_CONFIG, TAIWAN_CITIES } from './config.js';
 
 const memoryCache = new Map();
@@ -227,7 +228,7 @@ function formatGvizDate(val) {
 // 1. 讀取「通報發現」— 嚴格過濾聯絡方式（不公開個資）
 export async function fetchFoundReports(options = {}) {
   const rows = await fetchSheetRecords(GOOGLE_SHEETS.foundReports, options);
-  return rows.map((row, idx) => {
+  const items = rows.map((row, idx) => {
     const rawLocation = String(row['地點'] || '').trim();
     const coords =
       extractValidCoordinates(row['Lon'] ?? row['經度'], row['Lat'] ?? row['緯度']) ||
@@ -254,12 +255,13 @@ export async function fetchFoundReports(options = {}) {
       lat: coords ? coords.lat : null,
     };
   });
+  return localizeReportItems(items);
 }
 
 // 2. 讀取「刊登走失」— 嚴格過濾聯絡方式（不公開個資）
 export async function fetchLostReports(options = {}) {
   const rows = await fetchSheetRecords(GOOGLE_SHEETS.lostReports, options);
-  return rows.map((row, idx) => {
+  const items = rows.map((row, idx) => {
     const rawLocation = String(row['地點'] || '').trim();
     const coords =
       extractValidCoordinates(row['Lon'] ?? row['經度'], row['Lat'] ?? row['緯度']) ||
@@ -285,6 +287,7 @@ export async function fetchLostReports(options = {}) {
       lat: coords ? coords.lat : null,
     };
   });
+  return localizeReportItems(items);
 }
 
 // 合併本站發現通報與走失協尋
