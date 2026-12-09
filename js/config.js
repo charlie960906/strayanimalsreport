@@ -12,10 +12,10 @@ export const SITE_CONFIG = {
       url: 'https://www.youtube.com/watch?v=aCRzgAWj7nI',
     },
     {
-      id: 'R3w018p0h4Q',
+      id: 'KtkkMvYHrl8',
       title: '《十二夜》官方正式預告',
       description: '「領養，不棄養」— 每一隻進所的毛孩，都在等待一個回家的機會。',
-      url: 'https://www.youtube.com/watch?v=R3w018p0h4Q',
+      url: 'https://www.youtube.com/watch?v=KtkkMvYHrl8',
     },
   ],
 };
