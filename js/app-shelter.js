@@ -11,7 +11,10 @@ import {
   renderErrorAlert,
   renderEmptyState,
   isDarkTheme,
+  renderFavoriteButton,
 } from './theme.js';
+import { govPetSnapshot } from './favorites.js';
+import { mountWeather } from './weather.js';
 
 initPageShell({ activePage: 'shelter.html' });
 
@@ -56,6 +59,8 @@ function renderShelterProfile(shelter) {
               </dd>
             </div>
           </dl>
+
+          <div id="shelter-weather" class="mt-4 pt-4 border-t border-base-content/10"></div>
         </div>
 
         <div class="mt-6 pt-4 border-t border-base-content/10 flex flex-wrap gap-3">
@@ -82,6 +87,8 @@ function renderShelterProfile(shelter) {
   `;
 
   initIcons();
+  // 天氣卡片載入後左欄變高，地圖要重新計算尺寸才會填滿
+  mountWeather(document.getElementById('shelter-weather'), shelter.lat, shelter.lon, shelter.address).then(() => state.map?.resize());
 
   if (shelter.lon && shelter.lat) {
     mapboxgl.accessToken = MAPBOX_CONFIG.accessToken;
@@ -121,10 +128,11 @@ function renderShelterPets() {
     .map((pet) => {
       const detailUrl = `pet.html?source=gov&id=${encodeURIComponent(pet.acceptNum)}`;
       return `
-        <article class="surface-card surface-card-hover overflow-hidden flex flex-col">
+        <article class="surface-card surface-card-hover overflow-hidden flex flex-col relative">
           <a href="${detailUrl}" class="block bg-base-200 overflow-hidden">
             ${renderAnimalPhoto(pet.photoUrl, pet.animalType, pet.breed, 'w-full h-52 object-cover')}
           </a>
+          ${renderFavoriteButton(govPetSnapshot(pet))}
           <div class="p-4 flex-1 flex flex-col">
             <div class="text-xs text-base-content/65 mb-1">
               <span class="font-semibold text-secondary">${escapeHtml(pet.animalType)}</span> · ${escapeHtml(pet.sex)} · ${escapeHtml(pet.color)}

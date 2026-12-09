@@ -7,7 +7,9 @@ import {
   renderAnimalPhoto,
   renderErrorAlert,
   renderEmptyState,
+  renderFavoriteButton,
 } from './theme.js';
+import { govPetSnapshot } from './favorites.js';
 
 initPageShell({ activePage: 'adopt.html' });
 
@@ -129,10 +131,11 @@ function renderPage() {
       const detailUrl = `pet.html?source=gov&id=${encodeURIComponent(pet.acceptNum)}`;
       const shelterUrl = `shelter.html?name=${encodeURIComponent(pet.shelterName)}`;
       return `
-        <article class="surface-card surface-card-hover overflow-hidden flex flex-col">
+        <article class="surface-card surface-card-hover overflow-hidden flex flex-col relative">
           <a href="${detailUrl}" class="block bg-base-200 overflow-hidden">
             ${renderAnimalPhoto(pet.photoUrl, pet.animalType, `${pet.breed} ${pet.color}`, 'w-full h-52 object-cover')}
           </a>
+          ${renderFavoriteButton(govPetSnapshot(pet))}
           <div class="p-4 flex-1 flex flex-col">
             <div class="text-xs text-base-content/65 flex items-center gap-1.5 mb-1.5">
               <span class="font-semibold text-secondary">${escapeHtml(pet.animalType)}</span>

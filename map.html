@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>探索救援地圖 — 浪浪回家 Stray Home</title>
     <meta name="description" content="在地圖上檢視全台公立動物收容所、民眾發現通報與走失寵物協尋位置，提供一鍵 Google Maps 導航。" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#D96B27" />
+    <link rel="icon" type="image/png" href="icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -35,7 +39,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <h1 class="font-display text-3xl font-bold">全台浪浪與收容所地圖</h1>
-          <p class="text-sm text-base-content/70 mt-1">整合民眾發現通報、走失寵物與全台公立動物收容所座標，缺少有效經緯度之案件不建立錯誤標記。</p>
+          <p class="text-sm text-base-content/70 mt-1">整合民眾發現通報、走失寵物與全台公立動物收容所，通報有經緯度就直接標記，沒有則依縣市與地點自動定位。</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" id="btn-locate-me" class="btn btn-sm btn-outline whitespace-nowrap shrink-0">

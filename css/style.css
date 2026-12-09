@@ -186,3 +186,270 @@ table.dataTable tbody td {
 html.i18n-pending body {
   visibility: hidden;
 }
+
+/* ── 走失協尋海報（A4） ── */
+.poster-scaler {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.poster-sheet {
+  width: 210mm;
+  height: 297mm;
+  transform-origin: top left;
+  background: #fff;
+  color: #1c1917;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.18);
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.poster-banner {
+  background: #c2410c;
+  color: #fff;
+  text-align: center;
+  padding: 9mm 10mm 7mm;
+}
+.poster-banner-kicker {
+  font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  font-size: 13pt;
+  opacity: 0.9;
+}
+.poster-banner-title {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 900;
+  font-size: 46pt;
+  line-height: 1.15;
+  margin-top: 2mm;
+}
+
+.poster-photo {
+  height: 105mm;
+  background: #f5f5f4;
+  flex-shrink: 0;
+}
+.poster-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poster-photo-fallback {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3mm;
+  color: #a8a29e;
+  font-size: 14pt;
+}
+
+.poster-body {
+  flex: 1;
+  padding: 7mm 12mm 0;
+  min-height: 0;
+}
+.poster-name {
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 900;
+  font-size: 30pt;
+  line-height: 1.2;
+  color: #c2410c;
+}
+.poster-reward {
+  display: inline-block;
+  margin-top: 2mm;
+  padding: 1.5mm 4mm;
+  background: #fef3c7;
+  border: 2px solid #d97706;
+  border-radius: 2mm;
+  font-weight: 700;
+  font-size: 15pt;
+  color: #92400e;
+}
+.poster-reward.hidden {
+  display: none;
+}
+.poster-facts {
+  margin-top: 4mm;
+  font-size: 14pt;
+  line-height: 1.5;
+}
+.poster-facts > div {
+  display: grid;
+  grid-template-columns: 28mm 1fr;
+  gap: 3mm;
+  padding: 2mm 0;
+  border-bottom: 1px solid #e7e5e4;
+}
+.poster-facts dt {
+  font-weight: 700;
+  color: #57534e;
+}
+.poster-facts dd {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.poster-footer {
+  display: flex;
+  align-items: center;
+  gap: 8mm;
+  margin: 5mm 12mm 0;
+  padding: 5mm 6mm;
+  border: 3px solid #c2410c;
+  border-radius: 4mm;
+}
+.poster-contact {
+  flex: 1;
+  min-width: 0;
+}
+.poster-contact-label {
+  font-weight: 700;
+  font-size: 14pt;
+  color: #c2410c;
+}
+.poster-contact-value {
+  font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+  font-weight: 700;
+  font-size: 30pt;
+  line-height: 1.25;
+  word-break: break-all;
+}
+.poster-contact-value.is-blank {
+  border-bottom: 2px dashed #a8a29e;
+  height: 15mm;
+}
+.poster-contact-hint {
+  margin-top: 2mm;
+  font-size: 10.5pt;
+  color: #57534e;
+}
+.poster-qr {
+  text-align: center;
+  font-size: 10pt;
+  font-weight: 600;
+  color: #44403c;
+}
+.poster-qr-code {
+  width: 34mm;
+  height: 34mm;
+  margin: 0 auto 1.5mm;
+}
+.poster-qr-code svg {
+  width: 100%;
+  height: 100%;
+}
+
+.poster-credit {
+  text-align: center;
+  font-size: 9pt;
+  color: #a8a29e;
+  padding: 3mm 0 4mm;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print,
+  .back-to-top {
+    display: none !important;
+  }
+  body:has(.poster-sheet) main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  body:has(.poster-sheet) main > .grid {
+    display: block !important;
+  }
+  .poster-scaler {
+    height: auto !important;
+    overflow: visible;
+  }
+  .poster-sheet {
+    transform: none !important;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ── 收藏愛心按鈕 ── */
+.fav-btn-overlay {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-base-100) 88%, transparent);
+  color: var(--color-base-content);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.fav-btn-overlay:hover {
+  transform: scale(1.1);
+}
+.fav-btn[aria-pressed='true'] {
+  color: #e11d48;
+}
+.fav-btn[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+/* ── 回到頂部 ── */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* ── 骨架畫面 ── */
+.skeleton-block {
+  border-radius: 0.5rem;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--color-base-content) 7%, transparent) 25%,
+    color-mix(in oklab, var(--color-base-content) 13%, transparent) 50%,
+    color-mix(in oklab, var(--color-base-content) 7%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

@@ -8,6 +8,7 @@ import {
 import {
   initPageShell,
   initIcons,
+  renderSkeletonCards,
   escapeHtml,
   formatDateTime,
   renderAnimalPhoto,
@@ -244,7 +245,8 @@ async function loadReportsSection(forceRefresh = false) {
   const statusArea = document.getElementById('reports-status-area');
   const listContainer = document.getElementById('reports-list-container');
   if (listContainer) {
-    listContainer.innerHTML = `<div class="col-span-full py-8 text-sm text-base-content/60">正在載入本站通報資料...</div>`;
+    listContainer.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6';
+    listContainer.innerHTML = renderSkeletonCards(6);
   }
   try {
     const res = await fetchCommunityReports({ forceRefresh });

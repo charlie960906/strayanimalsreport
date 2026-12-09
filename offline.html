@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>目前離線 — 浪浪回家 Stray Home</title>
+    <meta name="theme-color" content="#D96B27" />
+    <link rel="icon" type="image/png" href="icons/favicon-48.png" />
+    <!-- 離線時無法載入 CDN，因此這頁的樣式全部寫在頁面內 -->
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #fbf9f5; color: #1c1917; font-family: 'Noto Sans TC', system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+      img { width: 88px; height: 88px; border-radius: 22px; }
+      h1 { font-size: 1.6rem; margin: 20px 0 8px; }
+      p { color: #57534e; line-height: 1.7; margin: 0 0 24px; }
+      button { background: #d96b27; color: #fff; border: 0; border-radius: 10px; padding: 12px 22px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+      @media (prefers-color-scheme: dark) { body { background: #121714; color: #f5f5f4; } p { color: #a8a29e; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="icons/icon-192.png" alt="浪浪回家" />
+      <h1>目前沒有網路連線</h1>
+      <p>浪浪回家的通報、待領養與地圖資料需要連線才能取得最新內容。<br />恢復網路後再試一次吧！</p>
+      <button type="button" onclick="location.reload()">重新整理</button>
+    </main>
+  </body>
+</html>

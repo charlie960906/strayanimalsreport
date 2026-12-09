@@ -7,6 +7,7 @@ import {
   initIcons,
   escapeHtml,
   getGoogleMapsNavUrl,
+  getReportNavUrl,
   renderErrorAlert,
   showToast,
   isDarkTheme,
@@ -101,6 +102,7 @@ function applyFilters() {
         date: f.date,
         lon: f.lon,
         lat: f.lat,
+        navUrl: getReportNavUrl(f),
         detailHref: `pet.html?source=found&id=${encodeURIComponent(f.id)}`,
       });
     });
@@ -122,6 +124,7 @@ function applyFilters() {
         date: l.date,
         lon: l.lon,
         lat: l.lat,
+        navUrl: getReportNavUrl(l),
         detailHref: `pet.html?source=lost&id=${encodeURIComponent(l.id)}`,
       });
     });
@@ -149,6 +152,11 @@ function applyFilters() {
   renderGridList();
 }
 
+// 通報：有經緯度用經緯度、沒有用地址；收容所用座標
+function getItemNavUrl(item) {
+  return item.navUrl || getGoogleMapsNavUrl(item.lon, item.lat, `${item.title} ${item.subtitle}`);
+}
+
 function renderMapMarkers() {
   if (!state.map) return;
   state.markers.forEach((m) => m.remove());
@@ -157,11 +165,11 @@ function renderMapMarkers() {
   const mappable = state.filtered.filter((i) => i.lon !== null && i.lat !== null);
   const statsLine = document.getElementById('map-stats-line');
   if (statsLine) {
-    statsLine.textContent = `符合條件共 ${state.filtered.length} 筆，其中 ${mappable.length} 筆具備有效經緯度標記於地圖（缺少座標者不建立標記）。`;
+    statsLine.textContent = `符合條件共 ${state.filtered.length} 筆，其中 ${mappable.length} 筆標記於地圖（通報有經緯度就用經緯度，沒有則依縣市與地點定位）。`;
   }
 
   mappable.forEach((item) => {
-    const navUrl = getGoogleMapsNavUrl(item.lon, item.lat, `${item.title} ${item.subtitle}`);
+    const navUrl = getItemNavUrl(item);
     const popupHtml = `
       <div class="min-w-[220px] space-y-1.5">
         <p class="text-xs font-semibold" style="color:${item.color}">${escapeHtml(item.kindLabel)} · ${escapeHtml(item.city || '')}</p>
@@ -201,12 +209,12 @@ function renderSideList() {
         state.userCoords && item.lon && item.lat
           ? ` · 距離約 ${calcDistanceKm(state.userCoords.lon, state.userCoords.lat, item.lon, item.lat).toFixed(1)} km`
           : '';
-      const navUrl = getGoogleMapsNavUrl(item.lon, item.lat, `${item.title} ${item.subtitle}`);
+      const navUrl = getItemNavUrl(item);
       return `
         <div class="py-3 pr-1 space-y-1">
           <div class="flex items-center justify-between gap-2 text-xs">
             <span class="font-semibold" style="color:${item.color}">${escapeHtml(item.kindLabel)} · ${escapeHtml(item.city)}${escapeHtml(distText)}</span>
-            ${item.lon && item.lat ? `<button type="button" data-fly-idx="${idx}" class="text-primary hover:underline cursor-pointer">定位</button>` : '<span class="opacity-50">無座標</span>'}
+            ${item.lon && item.lat ? `<button type="button" data-fly-idx="${idx}" class="text-primary hover:underline cursor-pointer">定位</button>` : '<span class="opacity-50">查無位置</span>'}
           </div>
           <a href="${item.detailHref}" class="block font-semibold text-sm hover:text-primary">${escapeHtml(item.title)}</a>
           <p class="text-xs text-base-content/70 line-clamp-2">${escapeHtml(item.subtitle || item.extra || '')}</p>
@@ -239,7 +247,7 @@ function renderGridList() {
   }
   el.innerHTML = state.filtered
     .map((item) => {
-      const navUrl = getGoogleMapsNavUrl(item.lon, item.lat, `${item.title} ${item.subtitle}`);
+      const navUrl = getItemNavUrl(item);
       return `
         <article class="surface-card p-5 flex flex-col justify-between gap-3">
           <div>

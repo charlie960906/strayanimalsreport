@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>找不到頁面 — 浪浪回家 Stray Home</title>
+    <meta name="robots" content="noindex" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#D96B27" />
+    <link rel="icon" type="image/png" href="icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+          if (localStorage.getItem('strayhome-lang') === 'en') {
+            document.documentElement.classList.add('i18n-pending');
+            document.documentElement.lang = 'en';
+            setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 2500);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-16 text-center">
+      <p class="font-display text-7xl sm:text-8xl font-bold text-primary tabular-nums">404</p>
+      <div class="mt-4 inline-flex items-center justify-center w-16 h-16 rounded-full bg-base-200 text-primary">
+        <i data-lucide="dog" class="w-8 h-8"></i>
+      </div>
+      <h1 class="font-display text-2xl sm:text-3xl font-bold mt-4">這個頁面走失了</h1>
+      <p class="text-sm sm:text-base text-base-content/70 mt-3 leading-relaxed">
+        找不到你要的頁面，可能網址打錯，或頁面已經移除。<br />
+        就像走失的毛孩一樣，我們幫你帶回正確的地方。
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="index.html" class="btn btn-primary whitespace-nowrap">
+          <i data-lucide="house" class="w-4 h-4"></i>
+          <span>回到首頁</span>
+        </a>
+        <a href="adopt.html" class="btn btn-outline whitespace-nowrap">看看待領養毛孩</a>
+        <a href="reports.html?source=lost" class="btn btn-ghost whitespace-nowrap">走失協尋列表</a>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="js/app-404.js"></script>
+  </body>
+</html>

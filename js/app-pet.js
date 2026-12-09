@@ -15,9 +15,14 @@ import {
   renderErrorAlert,
   renderEmptyState,
   getGoogleMapsNavUrl,
-  showToast,
+  getReportNavUrl,
   isDarkTheme,
+  renderFavoriteButton,
+  shareLink,
 } from './theme.js';
+import { govPetSnapshot, reportSnapshot } from './favorites.js';
+
+let currentShareText = '';
 
 initPageShell({ activePage: 'pet.html' });
 
@@ -37,6 +42,9 @@ function renderMapBoxIfCoords(containerId, lon, lat, color, label) {
     zoom: 14,
   });
   mapInstance.addControl(new mapboxgl.NavigationControl(), 'top-right');
+  // Tailwind CDN 的高度樣式可能比地圖晚生效，容器尺寸一變就重新調整地圖大小
+  const map = mapInstance;
+  new ResizeObserver(() => map.resize()).observe(el);
   new mapboxgl.Marker({ color })
     .setLngLat([lon, lat])
     .setPopup(new mapboxgl.Popup({ offset: 22 }).setText(label))
@@ -50,6 +58,7 @@ function renderGovPet(pet, matchedShelter) {
   if (!container) return;
 
   document.title = `${pet.breed} (${pet.acceptNum}) — 浪浪回家 Stray Home`;
+  currentShareText = `${pet.breed}（${pet.animalType}）正在${pet.shelterName}等待一個家`;
   const shelterUrl = `shelter.html?name=${encodeURIComponent(pet.shelterName)}`;
   const lon = matchedShelter?.lon ?? null;
   const lat = matchedShelter?.lat ?? null;
@@ -135,6 +144,7 @@ function renderGovPet(pet, matchedShelter) {
             <i data-lucide="navigation" class="w-4 h-4"></i>
             <span>導航前往收容所</span>
           </a>
+          ${renderFavoriteButton(govPetSnapshot(pet), 'button')}
           ${
             matchedShelter
               ? `<a href="shelter.html?id=${encodeURIComponent(matchedShelter.id)}" class="btn btn-outline whitespace-nowrap">查看該收容所詳情</a>`
@@ -163,8 +173,12 @@ function renderCommunityPet(item) {
   if (!container) return;
 
   document.title = `${item.name} — 浪浪回家 Stray Home`;
+  currentShareText =
+    item.source === 'lost'
+      ? `幫忙協尋！${item.name} 在 ${item.city} ${item.location} 走失`
+      : `${item.city} ${item.location} 有一隻${item.animalType}需要幫忙`;
   const hasCoords = item.lon !== null && item.lat !== null;
-  const navUrl = getGoogleMapsNavUrl(item.lon, item.lat, `${item.city} ${item.location}`);
+  const navUrl = getReportNavUrl(item);
   const markerColor = item.source === 'lost' ? '#C87D28' : '#D96B27';
 
   container.innerHTML = `
@@ -178,8 +192,15 @@ function renderCommunityPet(item) {
             ? `<div class="surface-card p-4">
                  <h2 class="text-sm font-semibold mb-2">通報位置地圖</h2>
                  <div id="pet-detail-map" class="w-full h-56 rounded-xl overflow-hidden border border-base-content/10"></div>
+                 <p class="text-xs text-base-content/60 mt-2">${
+                   item.coordsSource === 'gps'
+                     ? '地圖位置為通報附帶的經緯度座標。'
+                     : item.coordsSource === 'city'
+                       ? '通報沒有經緯度，也查不到確切地點，地圖標示為縣市的大概位置。'
+                       : '通報沒有經緯度，地圖位置依「縣市＋地點」自動查詢，僅供參考。'
+                 }</p>
                </div>`
-            : `<div class="surface-card p-4 text-xs text-base-content/65">此筆通報未附帶經緯度座標，因此不建立地圖標記。</div>`
+            : `<div class="surface-card p-4 text-xs text-base-content/65">通報沒有經緯度，也無法依縣市與地點查到位置，因此不建立地圖標記。</div>`
         }
       </div>
 
@@ -230,6 +251,15 @@ function renderCommunityPet(item) {
             <i data-lucide="navigation" class="w-4 h-4"></i>
             <span>Google Maps 檢視地點</span>
           </a>
+          ${
+            item.source === 'lost'
+              ? `<a href="poster.html?id=${encodeURIComponent(item.id)}" class="btn btn-accent whitespace-nowrap">
+                   <i data-lucide="qr-code" class="w-4 h-4"></i>
+                   <span>製作協尋海報</span>
+                 </a>`
+              : ''
+          }
+          ${renderFavoriteButton(reportSnapshot(item), 'button')}
           <a href="${item.source === 'lost' ? 'report-found.html' : 'report-lost.html'}" class="btn btn-outline whitespace-nowrap">
             ${item.source === 'lost' ? '我看到了這隻毛孩（通報發現）' : '這是我走失的毛孩（刊登協尋）'}
           </a>
@@ -304,13 +334,8 @@ async function init() {
   }
 }
 
-document.getElementById('pet-share-btn')?.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(window.location.href);
-    showToast('已複製此動物檔案連結');
-  } catch {
-    showToast('請從瀏覽器網址列複製連結', 'info');
-  }
+document.getElementById('pet-share-btn')?.addEventListener('click', () => {
+  shareLink({ title: document.title, text: currentShareText });
 });
 
 window.addEventListener('strayhome:themechange', (e) => {

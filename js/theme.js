@@ -1,7 +1,9 @@
 // Lucide 圖示由 HTML 以 CDN <script> 載入
 const { createIcons, icons } = window.lucide;
 import { SITE_CONFIG } from './config.js';
-import { isEnglish, toggleLang } from './i18n.js';
+import { isEnglish, toggleLang, t } from './i18n.js';
+import { getFavorites, isFavorite, toggleFavorite, favoriteKey } from './favorites.js';
+import { buildAddressQuery } from './geocode.js';
 
 const THEME_STORAGE_KEY = 'strayhome-theme';
 
@@ -92,6 +94,18 @@ export function getGoogleMapsNavUrl(lon, lat, queryFallback = '') {
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryFallback)}`;
   }
   return 'https://www.google.com/maps';
+}
+
+// 把地址文字交給 Google Maps 規劃路線
+export function getAddressNavUrl(address) {
+  if (!address) return 'https://www.google.com/maps';
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+}
+
+// 民眾通報導航：通報有經緯度就用經緯度，沒有就用「縣市＋地點」
+export function getReportNavUrl(item) {
+  if (item.coordsSource === 'gps') return getGoogleMapsNavUrl(item.lon, item.lat);
+  return getAddressNavUrl(buildAddressQuery(item.city, item.location));
 }
 
 function renderAnimalSvgFallback(animalType, extraClasses) {
@@ -225,6 +239,10 @@ export function initPageShell({ activePage = '' } = {}) {
           </nav>
 
           <div class="flex items-center gap-2.5 shrink-0">
+            <a href="favorites.html" aria-label="我的收藏" title="我的收藏" class="btn btn-ghost btn-sm btn-square shrink-0 relative ${activePage === 'favorites.html' ? 'text-primary' : ''}">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+              <span data-fav-count class="hidden absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-primary text-primary-content text-[10px] leading-4 font-bold tabular-nums"></span>
+            </a>
             <button type="button" data-lang-toggle lang="${isEnglish ? 'zh-Hant' : 'en'}" aria-label="${isEnglish ? '切換為中文' : 'Switch to English'}" title="${isEnglish ? '切換為中文' : 'Switch to English'}" class="btn btn-ghost btn-sm shrink-0 px-2 font-semibold">
               <i data-lucide="languages" class="w-4 h-4"></i>
               <span>${isEnglish ? '中文' : 'EN'}</span>
@@ -244,6 +262,7 @@ export function initPageShell({ activePage = '' } = {}) {
           <a href="shelters.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'shelters.html' ? 'bg-base-200 text-primary font-semibold' : ''}">全台公立收容所</a>
           <a href="report-found.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'report-found.html' ? 'bg-base-200 text-primary font-semibold' : ''}">通報路上發現</a>
           <a href="report-lost.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'report-lost.html' ? 'bg-base-200 text-primary font-semibold' : ''}">刊登走失寵物</a>
+          <a href="favorites.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'favorites.html' ? 'bg-base-200 text-primary font-semibold' : ''}">我的收藏</a>
           <div class="pt-2 mt-2 border-t border-base-content/10">
             ${NAV_SUBMENU.map(
               (item) => `<a href="${item.href}" class="block px-3 py-2 rounded-lg text-sm hover:bg-base-200 ${activePage === item.href ? 'bg-base-200 text-primary font-semibold' : ''}">${escapeHtml(item.label)}</a>`
@@ -345,7 +364,134 @@ export function initPageShell({ activePage = '' } = {}) {
   });
 
   updateThemeButtonVisuals();
+  updateFavoriteCount();
+  installFavoriteHandler();
+  installBackToTop();
+  registerServiceWorker();
   initIcons();
+}
+
+// ── 我的收藏：愛心按鈕與導覽列數字 ──
+function updateFavoriteCount() {
+  const count = getFavorites().length;
+  document.querySelectorAll('[data-fav-count]').forEach((el) => {
+    el.textContent = count > 99 ? '99+' : String(count);
+    el.classList.toggle('hidden', count === 0);
+  });
+}
+
+function setFavoriteButtonState(btn, active) {
+  btn.setAttribute('aria-pressed', String(active));
+  const label = t(active ? '取消收藏' : '加入收藏');
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('title', label);
+  const text = btn.querySelector('[data-fav-text]');
+  if (text) text.textContent = t(active ? '已收藏' : '收藏');
+}
+
+let favoriteHandlerInstalled = false;
+function installFavoriteHandler() {
+  if (favoriteHandlerInstalled) return;
+  favoriteHandlerInstalled = true;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-fav]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    let snapshot;
+    try {
+      snapshot = JSON.parse(btn.getAttribute('data-fav'));
+    } catch {
+      return;
+    }
+    const active = toggleFavorite(snapshot);
+    const key = favoriteKey(snapshot.source, snapshot.id);
+    document.querySelectorAll(`[data-fav-key="${CSS.escape(key)}"]`).forEach((b) => setFavoriteButtonState(b, active));
+    showToast(t(active ? '已加入我的收藏' : '已從收藏移除'), active ? 'success' : 'info');
+  });
+  window.addEventListener('strayhome:favoriteschange', updateFavoriteCount);
+  // 其他分頁改了收藏時同步數字
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'strayhome-favorites') updateFavoriteCount();
+  });
+}
+
+// variant: 'overlay'（卡片右上角圓形按鈕）或 'button'（詳細頁一般按鈕）
+export function renderFavoriteButton(snapshot, variant = 'overlay') {
+  const active = isFavorite(snapshot.source, snapshot.id);
+  const key = favoriteKey(snapshot.source, snapshot.id);
+  const label = active ? '取消收藏' : '加入收藏';
+  const attrs = `type="button" data-fav="${escapeHtml(JSON.stringify(snapshot))}" data-fav-key="${escapeHtml(key)}" aria-pressed="${active}" aria-label="${label}" title="${label}"`;
+  if (variant === 'button') {
+    return `<button ${attrs} class="fav-btn btn btn-outline whitespace-nowrap">
+      <i data-lucide="heart" class="w-4 h-4"></i>
+      <span data-fav-text>${active ? '已收藏' : '收藏'}</span>
+    </button>`;
+  }
+  return `<button ${attrs} class="fav-btn fav-btn-overlay">
+    <i data-lucide="heart" class="w-4 h-4"></i>
+  </button>`;
+}
+
+// ── 分享：手機用系統分享選單（可分享到 LINE 等），桌機改為複製連結 ──
+export async function shareLink({ title = document.title, text = '', url = window.location.href } = {}) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text, url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast(t('已複製連結，可以貼給朋友'));
+  } catch {
+    showToast(t('請從瀏覽器網址列複製連結'), 'info');
+  }
+}
+
+// ── 回到頂部 ──
+function installBackToTop() {
+  if (document.getElementById('back-to-top')) return;
+  const btn = document.createElement('button');
+  btn.id = 'back-to-top';
+  btn.type = 'button';
+  btn.className = 'back-to-top btn btn-primary btn-circle shadow-lg';
+  btn.setAttribute('aria-label', '回到頂部');
+  btn.setAttribute('title', '回到頂部');
+  btn.innerHTML = '<i data-lucide="arrow-up" class="w-5 h-5"></i>';
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(btn);
+  const update = () => btn.classList.toggle('is-visible', window.scrollY > 600);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+// ── PWA：註冊 Service Worker（本機 file:// 開啟時瀏覽器不支援，直接略過） ──
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+// ── 骨架畫面：資料載入前顯示的灰色占位卡片 ──
+export function renderSkeletonCards(count = 6, { photo = true } = {}) {
+  return Array.from({ length: count })
+    .map(
+      () => `
+    <div class="surface-card overflow-hidden" aria-hidden="true">
+      ${photo ? '<div class="skeleton-block w-full h-52 rounded-none"></div>' : ''}
+      <div class="p-5 space-y-3">
+        <div class="skeleton-block h-3 w-1/3"></div>
+        <div class="skeleton-block h-5 w-2/3"></div>
+        <div class="skeleton-block h-3 w-full"></div>
+        <div class="skeleton-block h-3 w-4/5"></div>
+      </div>
+    </div>`
+    )
+    .join('');
 }
 
 // 本站通報 / 走失協尋卡片（首頁與全部通報頁共用）
@@ -353,10 +499,11 @@ export function renderReportCard(item) {
   const detailUrl = `pet.html?source=${encodeURIComponent(item.source)}&id=${encodeURIComponent(item.id)}`;
   const typeTone = item.source === 'lost' ? 'text-accent' : 'text-primary';
   return `
-    <article class="surface-card surface-card-hover overflow-hidden flex flex-col">
+    <article class="surface-card surface-card-hover overflow-hidden flex flex-col relative">
       <a href="${detailUrl}" class="block relative bg-base-200 overflow-hidden">
         ${renderAnimalPhoto(item.photoUrl, item.animalType, item.name, 'w-full h-52 object-cover')}
       </a>
+      ${renderFavoriteButton({ source: item.source, id: item.id, name: item.name, animalType: item.animalType, photoUrl: item.photoUrl, subtitle: `${item.sourceLabel} · ${item.city || ''}`.trim() })}
       <div class="p-5 flex-1 flex flex-col">
         <div class="flex items-center gap-2 text-xs text-base-content/65 mb-2">
           <span class="font-semibold ${typeTone}">${escapeHtml(item.sourceLabel)}</span>

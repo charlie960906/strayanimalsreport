@@ -1,4 +1,5 @@
 import { localizeReportItems } from './translate.js';
+import { geocodeReportItems } from './geocode.js';
 import { GOOGLE_SHEETS, GOOGLE_FORMS, NEWS_API_CONFIG, TAIWAN_CITIES } from './config.js';
 
 const memoryCache = new Map();
@@ -109,11 +110,20 @@ export function extractValidCoordinates(lonRaw, latRaw) {
   return { lon, lat };
 }
 
+// 從地點文字找出經緯度，例如表單 GPS 按鈕帶入的「(24.12345, 120.67890)」
 function parseCoordsFromLocationText(text) {
   if (!text) return null;
   const match = String(text).match(/(2[1-6]\.\d{3,})\s*[,，\s]\s*(11[89]\.\d{3,}|12[0-3]\.\d{3,})/);
   if (!match) return null;
   return extractValidCoordinates(match[2], match[1]);
+}
+
+// 通報座標：有經緯度（試算表欄位或地點文字）就直接用；沒有的話留給 geocodeReportItems 依縣市＋地點查詢
+function getReportCoords(row, rawLocation) {
+  const coords =
+    extractValidCoordinates(row['Lon'] ?? row['經度'], row['Lat'] ?? row['緯度']) ||
+    parseCoordsFromLocationText(rawLocation);
+  return coords ? { lon: coords.lon, lat: coords.lat, coordsSource: 'gps' } : { lon: null, lat: null, coordsSource: null };
 }
 
 function parseGvizResponse(text) {
@@ -230,9 +240,7 @@ export async function fetchFoundReports(options = {}) {
   const rows = await fetchSheetRecords(GOOGLE_SHEETS.foundReports, options);
   const items = rows.map((row, idx) => {
     const rawLocation = String(row['地點'] || '').trim();
-    const coords =
-      extractValidCoordinates(row['Lon'] ?? row['經度'], row['Lat'] ?? row['緯度']) ||
-      parseCoordsFromLocationText(rawLocation);
+    const coords = getReportCoords(row, rawLocation);
     const animalType = normalizeAnimalType(row['動物種類']);
     const city = extractCityFromTexts(row['縣市'], rawLocation);
     const dateStr = formatGvizDate(row['日期'] || row['時間戳記']);
@@ -251,11 +259,11 @@ export async function fetchFoundReports(options = {}) {
       features: String(row['特徵'] || '').trim(),
       photoUrl: sanitizeImageUrl(row['照片']),
       hasContact: Boolean(String(row['聯絡方式'] || '').trim()),
-      lon: coords ? coords.lon : null,
-      lat: coords ? coords.lat : null,
+      // 有經緯度就用；沒有的話由 geocodeReportItems 依「縣市＋地點」查詢後補上
+      ...coords,
     };
   });
-  return localizeReportItems(items);
+  return geocodeReportItems(await localizeReportItems(items));
 }
 
 // 2. 讀取「刊登走失」— 嚴格過濾聯絡方式（不公開個資）
@@ -263,9 +271,7 @@ export async function fetchLostReports(options = {}) {
   const rows = await fetchSheetRecords(GOOGLE_SHEETS.lostReports, options);
   const items = rows.map((row, idx) => {
     const rawLocation = String(row['地點'] || '').trim();
-    const coords =
-      extractValidCoordinates(row['Lon'] ?? row['經度'], row['Lat'] ?? row['緯度']) ||
-      parseCoordsFromLocationText(rawLocation);
+    const coords = getReportCoords(row, rawLocation);
     const animalType = normalizeAnimalType(row['動物種類']);
     const city = extractCityFromTexts(row['縣市'], rawLocation);
     const petName = String(row['名字'] || '').trim() || `走失毛孩 #${idx + 1}`;
@@ -283,11 +289,11 @@ export async function fetchLostReports(options = {}) {
       features: String(row['特徵'] || '').trim(),
       photoUrl: sanitizeImageUrl(row['照片']),
       hasContact: Boolean(String(row['聯絡方式'] || '').trim()),
-      lon: coords ? coords.lon : null,
-      lat: coords ? coords.lat : null,
+      // 有經緯度就用；沒有的話由 geocodeReportItems 依「縣市＋地點」查詢後補上
+      ...coords,
     };
   });
-  return localizeReportItems(items);
+  return geocodeReportItems(await localizeReportItems(items));
 }
 
 // 合併本站發現通報與走失協尋

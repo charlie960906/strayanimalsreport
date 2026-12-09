@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我的收藏 — 浪浪回家 Stray Home</title>
+    <meta name="description" content="收藏想認養或想持續關注的毛孩，資料只存在自己的瀏覽器。" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#D96B27" />
+    <link rel="icon" type="image/png" href="icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+          if (localStorage.getItem('strayhome-lang') === 'en') {
+            document.documentElement.classList.add('i18n-pending');
+            document.documentElement.lang = 'en';
+            setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 2500);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <nav class="text-xs text-base-content/60 mb-4">
+        <a href="index.html" class="hover:text-primary">首頁</a>
+        <span aria-hidden="true"> / </span>
+        <span>我的收藏</span>
+      </nav>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold">我的收藏</h1>
+          <p class="text-sm text-base-content/70 mt-1">在動物卡片或詳細頁按愛心即可收藏。</p>
+          <p class="text-sm text-base-content/70">收藏只存在這台裝置的瀏覽器。</p>
+          <p id="favorites-count" class="text-xs text-base-content/60 mt-1 tabular-nums"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="favorites-share-btn" class="btn btn-sm btn-outline whitespace-nowrap">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            <span>分享收藏清單</span>
+          </button>
+          <button type="button" id="favorites-clear-btn" class="btn btn-sm btn-ghost text-error whitespace-nowrap">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>清空收藏</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="favorites-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="js/app-favorites.js"></script>
+  </body>
+</html>

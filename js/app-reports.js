@@ -5,11 +5,12 @@ import { fetchCommunityReports } from './data.js';
 import {
   initPageShell,
   initIcons,
+  renderSkeletonCards,
   escapeHtml,
   renderErrorAlert,
   renderEmptyState,
   renderReportCard,
-  getGoogleMapsNavUrl,
+  getReportNavUrl,
   isDarkTheme,
 } from './theme.js';
 
@@ -127,13 +128,13 @@ function updateMapMarkers() {
 
   const notice = document.getElementById('reports-map-notice');
   if (notice) {
-    notice.textContent = `目前篩選共 ${state.filteredReports.length} 筆通報，其中 ${withCoords.length} 筆具備有效經緯度座標（缺少座標之案件不建立標記）。`;
+    notice.textContent = `目前篩選共 ${state.filteredReports.length} 筆通報，其中 ${withCoords.length} 筆已標記於地圖（有經緯度就用經緯度，沒有則依縣市與地點定位）。`;
   }
 
   withCoords.forEach((item) => {
     const color = item.source === 'lost' ? '#C87D28' : '#D96B27';
     const detailUrl = `pet.html?source=${encodeURIComponent(item.source)}&id=${encodeURIComponent(item.id)}`;
-    const navUrl = getGoogleMapsNavUrl(item.lon, item.lat);
+    const navUrl = getReportNavUrl(item);
     const popupHtml = `
       <div class="min-w-[200px] space-y-1.5">
         <p class="text-xs font-semibold text-primary">${escapeHtml(item.sourceLabel)} · ${escapeHtml(item.animalType)}</p>
@@ -180,7 +181,8 @@ async function loadReports(forceRefresh = false) {
   const statusArea = document.getElementById('reports-status-area');
   const listContainer = document.getElementById('reports-list-container');
   if (listContainer) {
-    listContainer.innerHTML = `<div class="col-span-full py-8 text-sm text-base-content/60">正在載入本站通報資料...</div>`;
+    listContainer.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6';
+    listContainer.innerHTML = renderSkeletonCards(6);
   }
   try {
     const res = await fetchCommunityReports({ forceRefresh });
