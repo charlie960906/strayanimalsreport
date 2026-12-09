@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>本站通報統計 — 浪浪回家 Stray Home</title>
+    <meta name="description" content="統計民眾於本站通報路上發現與走失寵物數量、狗貓比例、縣市分布及每月通報趨勢。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-medium text-primary mb-1">民眾通報與走失協尋數據</p>
+          <h1 class="font-display text-3xl font-bold">本站通報統計</h1>
+          <p class="text-sm text-base-content/70 mt-1">僅統計本站 Google Sheets「通報發現」與「刊登走失」真實資料，與政府收容統計分開呈現。</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" id="rs-refresh-btn" class="btn btn-sm btn-ghost whitespace-nowrap">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>重新整理</span>
+          </button>
+          <a href="stats.html" class="btn btn-sm btn-outline whitespace-nowrap">查看政府收容統計</a>
+        </div>
+      </div>
+
+      <div id="rs-error-area"></div>
+
+      <!-- KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="surface-card p-5">
+          <p class="text-xs text-base-content/65">總通報案件</p>
+          <p id="rs-kpi-total" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1">0</p>
+        </div>
+        <div class="surface-card p-5">
+          <p class="text-xs text-base-content/65">路上發現通報</p>
+          <p id="rs-kpi-found" class="text-2xl sm:text-3xl font-bold tabular-nums text-primary mt-1">0</p>
+        </div>
+        <div class="surface-card p-5">
+          <p class="text-xs text-base-content/65">走失寵物協尋</p>
+          <p id="rs-kpi-lost" class="text-2xl sm:text-3xl font-bold tabular-nums text-accent mt-1">0</p>
+        </div>
+        <div class="surface-card p-5">
+          <p class="text-xs text-base-content/65">通報涵蓋縣市</p>
+          <p id="rs-kpi-cities" class="text-2xl sm:text-3xl font-bold tabular-nums text-secondary mt-1">0</p>
+        </div>
+      </div>
+
+      <div id="rs-empty-notice" class="mb-6"></div>
+
+      <!-- 4 Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">發現通報與走失協尋數量比較</h2>
+          <div class="h-72"><canvas id="chart-rs-source"></canvas></div>
+        </section>
+
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">狗貓動物比例</h2>
+          <div class="h-72"><canvas id="chart-rs-species"></canvas></div>
+        </section>
+
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">縣市通報分布</h2>
+          <div class="h-72"><canvas id="chart-rs-city"></canvas></div>
+        </section>
+
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">每月通報趨勢</h2>
+          <div class="h-72"><canvas id="chart-rs-monthly"></canvas></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <!-- 第三方套件（CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script type="module" src="js/app-stats-reports.js"></script>
+  </body>
+</html>

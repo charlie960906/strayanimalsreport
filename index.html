@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>浪浪回家 Stray Home — 台灣流浪動物公益通報與認養平台</title>
+    <meta name="description" content="浪浪回家 Stray Home 串聯路上發現通報、走失寵物協尋、政府待認養動物查詢、全台公立收容所地圖與動保新聞統計。" />
+    <meta property="og:title" content="浪浪回家 Stray Home" />
+    <meta property="og:description" content="台灣流浪動物公益通報、走失協尋、公立收容所與待領養查詢平台。" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10">
+        <div class="max-w-3xl">
+          <p class="text-xs font-medium tracking-wide text-secondary mb-3">台灣流浪動物公益協尋與公立收容資訊平台</p>
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-base-content">
+            讓每一隻在外徘徊的毛孩，都被安全看見並找到回家的路
+          </h1>
+          <p class="text-base text-base-content/75 mt-5 leading-relaxed">
+            在街角發現需要協助的浪浪，或是心愛的寵物意外走失？透過即時通報協尋、全國公立動物之家認養資料與互動地圖，我們一起縮短牠們等待的時間。
+          </p>
+          <div class="flex flex-wrap items-center gap-3 mt-7">
+            <a href="report-found.html" class="btn btn-primary whitespace-nowrap shrink-0">通報路上發現</a>
+            <a href="report-lost.html" class="btn btn-secondary whitespace-nowrap shrink-0">刊登走失協尋</a>
+            <a href="adopt.html" class="btn btn-outline whitespace-nowrap shrink-0">查詢政府待認養</a>
+          </div>
+        </div>
+
+        <!-- 4-Column Live KPI Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8" id="home-kpi-strip">
+          <div class="surface-card p-5">
+            <p class="text-xs text-base-content/65">民眾通報發現</p>
+            <p id="kpi-found" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-primary">—</p>
+            <p class="text-xs text-base-content/55 mt-1">本站通報試算表即時讀取</p>
+          </div>
+          <div class="surface-card p-5">
+            <p class="text-xs text-base-content/65">走失寵物協尋</p>
+            <p id="kpi-lost" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-accent">—</p>
+            <p class="text-xs text-base-content/55 mt-1">飼主刊登協尋案件</p>
+          </div>
+          <div class="surface-card p-5">
+            <p class="text-xs text-base-content/65">政府開放認養</p>
+            <p id="kpi-adopt" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-secondary">—</p>
+            <p class="text-xs text-base-content/55 mt-1">全國公立收容所適合認養</p>
+          </div>
+          <div class="surface-card p-5">
+            <p class="text-xs text-base-content/65">全台公立收容所</p>
+            <p id="kpi-shelters" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1 text-base-content">—</p>
+            <p class="text-xs text-base-content/55 mt-1">各縣市動物之家據點</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community Reports Section (Latest 6 preview) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-base-content/10">
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">本站即時通報與協尋</h2>
+            <p class="text-sm text-base-content/70 mt-1">同步自 Google Sheets 民眾通報資料，聯絡方式受隱私保護不公開顯示。</p>
+          </div>
+          <a href="reports.html" class="btn btn-sm btn-outline whitespace-nowrap shrink-0">查看全部通報與協尋</a>
+        </div>
+
+        <div id="reports-status-area"></div>
+
+        <div id="reports-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- Random Animal Recommendation Wheel -->
+      <section class="bg-base-200/60 border-y border-base-content/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold">緣分推薦轉盤</h2>
+              <p class="text-sm text-base-content/70 mt-1">從政府全國收容公告「開放認養」名單中隨機抽出 6 位毛孩，轉動轉盤遇見你的有緣浪浪。</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button type="button" id="btn-spin-wheel" class="btn btn-primary whitespace-nowrap shrink-0">
+                <i data-lucide="disc" class="w-4 h-4"></i>
+                <span>轉動緣分轉盤</span>
+              </button>
+              <button type="button" id="btn-reload-wheel" class="btn btn-outline whitespace-nowrap shrink-0">換一組毛孩</button>
+            </div>
+          </div>
+
+          <div id="wheel-error-area"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Wheel Canvas -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[12px] border-r-[12px] border-t-[20px] border-l-transparent border-r-transparent border-t-primary drop-shadow"></div>
+                <canvas id="roulette-canvas" width="320" height="320" class="w-full h-full rounded-full shadow-lg border-4 border-base-100 transition-transform duration-[3200ms] ease-[cubic-bezier(0.16,1,0.3,1)]"></canvas>
+              </div>
+              <p id="wheel-hint" class="text-xs text-base-content/65 mt-4 text-center">載入政府開放認養資料中...</p>
+            </div>
+
+            <!-- Selected Pet Result Card -->
+            <div class="lg:col-span-7">
+              <div id="wheel-result-card" class="surface-card p-6 min-h-[260px] flex items-center justify-center">
+                <p class="text-sm text-base-content/65">正在從全國收容公告載入開放認養動物...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest 5 Animal Welfare News + Twelve Nights Documentary -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Latest 5 News -->
+          <div class="lg:col-span-7">
+            <div class="flex items-end justify-between gap-4 mb-6">
+              <div>
+                <h2 class="font-display text-2xl font-bold">最新動保消息</h2>
+                <p class="text-xs text-base-content/65 mt-1">即時擷取台灣動保與認養新聞 · 資料來源：新文易數 tag.observe.tw</p>
+              </div>
+              <a href="news.html" class="btn btn-sm btn-outline whitespace-nowrap shrink-0">查看全部新聞</a>
+            </div>
+            <div id="home-news-container" class="divide-y divide-base-content/10 border-t border-b border-base-content/10">
+              <div class="py-8 text-sm text-base-content/60">正在載入新文易數最新動保新聞...</div>
+            </div>
+          </div>
+
+          <!-- Twelve Nights YouTube Video -->
+          <div class="lg:col-span-5">
+            <div class="surface-card p-5">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <h2 class="font-display text-xl font-bold">生命教育影像《十二夜》</h2>
+                <div class="join">
+                  <button type="button" data-yt-index="0" class="yt-switch-btn btn btn-xs join-item btn-primary">完整版</button>
+                  <button type="button" data-yt-index="1" class="yt-switch-btn btn btn-xs join-item btn-ghost">正式預告</button>
+                </div>
+              </div>
+              <div class="aspect-video w-full rounded-xl overflow-hidden bg-base-300">
+                <iframe
+                  id="twelve-nights-iframe"
+                  class="w-full h-full"
+                  src="https://www.youtube.com/embed/aCRzgAWj7nI"
+                  title="《十二夜》Twelve Nights 紀錄片"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                ></iframe>
+              </div>
+              <p id="twelve-nights-desc" class="text-sm text-base-content/75 mt-3 leading-relaxed">
+                記錄台灣公立收容所過去的十二夜制度，推動社會正視棄養與零撲殺生命教育。
+              </p>
+              <div class="flex items-center justify-between gap-3 mt-4 pt-3 border-t border-base-content/10 text-xs">
+                <a href="timeline.html" class="text-secondary font-medium hover:underline">閱讀台灣零撲殺政策時間軸 →</a>
+                <a id="twelve-nights-ext" href="https://www.youtube.com/watch?v=aCRzgAWj7nI" target="_blank" rel="noopener noreferrer" class="text-base-content/70 hover:text-primary">在 YouTube 開啟</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <!-- 第三方套件（CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="js/app-index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>收容所詳細資訊 — 浪浪回家 Stray Home</title>
+    <meta name="description" content="查看公立動物收容所地址、開放時間、地圖導航與該所目前開放認養的犬貓名單。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link href="https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.1/dist/mapbox-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="mb-6">
+        <a href="shelters.html" class="text-sm text-base-content/70 hover:text-primary inline-flex items-center gap-1">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>返回收容所列表</span>
+        </a>
+      </div>
+
+      <div id="shelter-error-area"></div>
+      <div id="shelter-profile"></div>
+
+      <section class="mt-12 pt-8 border-t border-base-content/10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-display text-2xl font-bold">本所目前開放認養動物</h2>
+            <p id="shelter-pets-count" class="text-sm text-base-content/70 mt-1 tabular-nums">載入中...</p>
+          </div>
+          <div class="join border border-base-content/15 rounded-xl bg-base-200 p-1">
+            <button type="button" data-sp-type="all" class="sp-type-btn btn btn-xs join-item btn-primary">全部</button>
+            <button type="button" data-sp-type="犬" class="sp-type-btn btn btn-xs join-item btn-ghost">犬</button>
+            <button type="button" data-sp-type="貓" class="sp-type-btn btn btn-xs join-item btn-ghost">貓</button>
+          </div>
+        </div>
+        <div id="shelter-pets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <!-- 第三方套件（CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.1/dist/mapbox-gl.js"></script>
+    <script type="module" src="js/app-shelter.js"></script>
+  </body>
+</html>

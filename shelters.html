@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全台公立收容所列表 — 浪浪回家 Stray Home</title>
+    <meta name="description" content="查詢台灣各縣市公立動物收容所地址、電話、開放時間、待認養動物數量與 Google Maps 導航。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <header class="mb-8">
+        <p class="text-xs font-medium text-secondary mb-2">全台公立動物之家名錄</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold">尋找鄰近的公立收容所</h1>
+        <p class="text-sm sm:text-base text-base-content/75 mt-3 max-w-2xl leading-relaxed">
+          辦理領養或認領遺失寵物前，建議先確認各公立收容所的開放時間與聯絡電話，再透過 Google Maps 導航前往現場互動評估。
+        </p>
+      </header>
+
+      <!-- Filter Controls -->
+      <div class="surface-card p-4 sm:p-5 mb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label for="shelters-city" class="block text-xs font-medium text-base-content/70 mb-1">縣市篩選</label>
+            <select id="shelters-city" class="select select-bordered select-sm w-full">
+              <option value="all">全台縣市</option>
+            </select>
+          </div>
+          <div>
+            <label for="shelters-keyword" class="block text-xs font-medium text-base-content/70 mb-1">搜尋名稱或地址</label>
+            <input id="shelters-keyword" type="search" placeholder="輸入收容所名稱、鄉鎮區..." class="input input-bordered input-sm w-full" />
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-2">
+            <button type="button" id="shelters-locate-btn" class="btn btn-sm btn-outline whitespace-nowrap">
+              <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+              <span>依距離排序</span>
+            </button>
+            <a href="map.html" class="btn btn-sm btn-secondary whitespace-nowrap">地圖總覽</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="shelters-error-area"></div>
+      <p id="shelters-summary" class="text-xs text-base-content/65 mb-4 tabular-nums"></p>
+      <div id="shelters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </main>
+
+    <div id="site-footer"></div>
+    <!-- 第三方套件（CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="js/app-shelters.js"></script>
+  </body>
+</html>

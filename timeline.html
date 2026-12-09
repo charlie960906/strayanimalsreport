@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>救援流程與零撲殺時間軸 — 浪浪回家 Stray Home</title>
+    <meta name="description" content="了解從路上發現通報到毛孩回家的標準流程，以及台灣公立收容所零撲殺政策的歷史演進。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <header class="mb-10">
+        <p class="text-xs font-medium text-secondary mb-2">救援流程與政策脈絡</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold">從路邊發現到回家，以及台灣零撲殺之路</h1>
+        <p class="text-base text-base-content/75 mt-3 leading-relaxed max-w-3xl">
+          當我們在街上看見一隻迷途犬貓，每一次通報、掃描晶片、公告與領養評估，都在為牠鋪設安全的歸途；而這一切，立基於台灣多年動保立法與零撲殺政策的推進。
+        </p>
+      </header>
+
+      <!-- Section 1: Rescue to Home Flow -->
+      <section class="mb-14">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <h2 class="font-display text-2xl font-bold">一、通報到毛孩回家的五個關鍵階段</h2>
+          <div class="flex gap-2">
+            <a href="report-found.html" class="btn btn-xs btn-primary whitespace-nowrap">通報發現</a>
+            <a href="adopt.html" class="btn btn-xs btn-outline whitespace-nowrap">瀏覽待認養</a>
+          </div>
+        </div>
+        <div id="rescue-flow-steps" class="space-y-4"></div>
+      </section>
+
+      <!-- Section 2: Taiwan Zero-Kill Policy Timeline -->
+      <section class="pt-10 border-t border-base-content/10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-display text-2xl font-bold">二、台灣零撲殺政策發展時間軸</h2>
+            <p class="text-sm text-base-content/70 mt-1">點擊里程碑可展開政策背景與對收容現場的影響。</p>
+          </div>
+          <div class="join border border-base-content/15 rounded-xl bg-base-200 p-1">
+            <button type="button" data-tl-filter="all" class="tl-filter-btn btn btn-xs join-item btn-primary">全部里程碑</button>
+            <button type="button" data-tl-filter="law" class="tl-filter-btn btn btn-xs join-item btn-ghost">法制改革</button>
+            <button type="button" data-tl-filter="practice" class="tl-filter-btn btn btn-xs join-item btn-ghost">配套實務</button>
+          </div>
+        </div>
+
+        <div id="policy-timeline-list" class="space-y-4"></div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <!-- 第三方套件（CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="js/app-timeline.js"></script>
+  </body>
+</html>

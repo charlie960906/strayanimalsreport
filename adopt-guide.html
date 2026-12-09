@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>領養小幫手 — 浪浪回家 Stray Home</title>
+    <meta name="description" content="透過毛孩配對測驗與每月／每年養寵物花費試算工具，評估生活步調與經濟準備再前往收容所認養。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <header class="mb-10">
+        <p class="text-xs font-medium text-secondary mb-2">領養前評估工具</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold">領養小幫手：毛孩配對與花費試算</h1>
+        <p class="text-sm sm:text-base text-base-content/75 mt-3 max-w-2xl leading-relaxed">
+          認養是一份十多年的承諾。先透過生活型態配對與實際開銷試算，了解最適合你的夥伴類型，再前往公立收容所現場與毛孩見面互動。
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Match Quiz -->
+        <section class="lg:col-span-6 surface-card p-6">
+          <h2 class="font-display text-xl font-bold mb-1">一、毛孩生活型態配對測驗</h2>
+          <p class="text-xs text-base-content/65 mb-5">回答 5 項居家與陪伴條件，取得專屬認養建議。</p>
+
+          <form id="match-quiz-form" class="space-y-4">
+            <div>
+              <label for="q-housing" class="block text-sm font-medium mb-1">1. 目前居住空間類型</label>
+              <select id="q-housing" class="select select-bordered select-sm w-full">
+                <option value="studio">套房／小坪數公寓（無獨立庭院）</option>
+                <option value="apt">一般兩房以上公寓或電梯大樓</option>
+                <option value="house">透天厝或有安全圍籬之大空間</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="q-time" class="block text-sm font-medium mb-1">2. 每日可專心陪伴與散步的時間</label>
+              <select id="q-time" class="select select-bordered select-sm w-full">
+                <option value="low">約 30–60 分鐘（上班族早晚陪伴）</option>
+                <option value="mid">約 1–2 小時（固定早晚外出或互動）</option>
+                <option value="high">2 小時以上（時間彈性或居家辦公）</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="q-activity" class="block text-sm font-medium mb-1">3. 偏好的戶外活動頻率</label>
+              <select id="q-activity" class="select select-bordered select-sm w-full">
+                <option value="indoor">喜歡安靜宅在家，偶爾短程散步</option>
+                <option value="moderate">每天固定散步 30–45 分鐘</option>
+                <option value="outdoor">喜歡慢跑、爬山或周末戶外踏青</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="q-experience" class="block text-sm font-medium mb-1">4. 過往飼養伴侶動物經驗</label>
+              <select id="q-experience" class="select select-bordered select-sm w-full">
+                <option value="first">新手首次飼養</option>
+                <option value="some">曾協助照顧或家人養過寵物</option>
+                <option value="pro">有多年獨立飼養與照護經驗</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="q-noise" class="block text-sm font-medium mb-1">5. 鄰居與家庭對吠叫或毛髮敏感度</label>
+              <select id="q-noise" class="select select-bordered select-sm w-full">
+                <option value="strict">隔音較薄，需要較安靜的環境</option>
+                <option value="normal">一般住宅可接受適度互動聲</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full mt-2">計算配對建議</button>
+          </form>
+
+          <div id="match-result" class="mt-6 pt-5 border-t border-base-content/10"></div>
+        </section>
+
+        <!-- Cost Calculator -->
+        <section class="lg:col-span-6 surface-card p-6">
+          <h2 class="font-display text-xl font-bold mb-1">二、每月及每年養寵物花費試算</h2>
+          <p class="text-xs text-base-content/65 mb-5">依據台灣常見飼料、耗材、預防醫療與保險行情即時計算。</p>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="calc-pet-type" class="block text-sm font-medium mb-1">毛孩體型／物種</label>
+                <select id="calc-pet-type" class="select select-bordered select-sm w-full">
+                  <option value="cat">貓咪（成貓／米克斯）</option>
+                  <option value="small_dog">小型犬（10 公斤以下）</option>
+                  <option value="medium_dog">中型犬（10–23 公斤米克斯）</option>
+                  <option value="large_dog">大型犬（23 公斤以上）</option>
+                </select>
+              </div>
+              <div>
+                <label for="calc-tier" class="block text-sm font-medium mb-1">照護等級</label>
+                <select id="calc-tier" class="select select-bordered select-sm w-full">
+                  <option value="basic">精簡務實照護</option>
+                  <option value="balanced" selected>均衡營養與預防</option>
+                  <option value="premium">高階飲食與全套保養</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <label class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-base-200/70 cursor-pointer text-sm">
+                <span>納入寵物醫療保險（年約攤提）</span>
+                <input id="calc-insurance" type="checkbox" checked class="toggle toggle-sm toggle-primary" />
+              </label>
+              <label class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-base-200/70 cursor-pointer text-sm">
+                <span>納入定期洗護美容</span>
+                <input id="calc-grooming" type="checkbox" class="toggle toggle-sm toggle-primary" />
+              </label>
+              <label class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-base-200/70 cursor-pointer text-sm">
+                <span>每月提撥緊急醫療預備金</span>
+                <input id="calc-emergency" type="checkbox" checked class="toggle toggle-sm toggle-primary" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Totals -->
+          <div class="grid grid-cols-2 gap-4 my-6 p-4 rounded-xl bg-base-200">
+            <div>
+              <p class="text-xs text-base-content/65">預估每月花費</p>
+              <p id="calc-monthly-total" class="text-2xl sm:text-3xl font-bold tabular-nums text-primary mt-1">NT$ 0</p>
+            </div>
+            <div>
+              <p class="text-xs text-base-content/65">預估每年花費</p>
+              <p id="calc-yearly-total" class="text-2xl sm:text-3xl font-bold tabular-nums text-secondary mt-1">NT$ 0</p>
+            </div>
+          </div>
+
+          <div id="calc-breakdown" class="divide-y divide-base-content/10 text-sm"></div>
+          <p id="calc-initial-note" class="text-xs text-base-content/65 mt-4 pt-3 border-t border-base-content/10 leading-relaxed"></p>
+        </section>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <!-- 第三方套件（CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="js/app-adopt-guide.js"></script>
+  </body>
+</html>

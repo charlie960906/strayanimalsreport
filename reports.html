@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>全部通報與協尋 — 浪浪回家 Stray Home</title>
+    <meta name="description" content="瀏覽本站所有民眾路上發現通報與走失寵物協尋案件，可依類別、動物種類、縣市與關鍵字篩選，並以地圖檢視。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link href="https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.1/dist/mapbox-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <nav class="text-xs text-base-content/60 mb-4">
+        <a href="index.html" class="hover:text-primary">首頁</a>
+        <span aria-hidden="true"> / </span>
+        <span>全部通報與協尋</span>
+      </nav>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold">全部通報與協尋</h1>
+          <p class="text-sm text-base-content/70 mt-1">同步自 Google Sheets 民眾通報資料，聯絡方式受隱私保護不公開顯示。</p>
+          <p id="reports-count" class="text-xs text-base-content/60 mt-1 tabular-nums"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="join border border-base-content/15 rounded-xl bg-base-200 p-1">
+            <button type="button" id="btn-view-list" class="btn btn-sm join-item btn-primary whitespace-nowrap shrink-0">列表檢視</button>
+            <button type="button" id="btn-view-map" class="btn btn-sm join-item btn-ghost whitespace-nowrap shrink-0">地圖檢視</button>
+          </div>
+          <button type="button" id="btn-refresh-reports" class="btn btn-sm btn-outline whitespace-nowrap shrink-0">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>重新整理</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="surface-card p-4 sm:p-5 mb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label for="filter-source" class="block text-xs font-medium text-base-content/70 mb-1">通報類別</label>
+            <select id="filter-source" class="select select-bordered select-sm w-full">
+              <option value="all">全部類別</option>
+              <option value="found">通報發現</option>
+              <option value="lost">走失協尋</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-type" class="block text-xs font-medium text-base-content/70 mb-1">動物種類</label>
+            <select id="filter-type" class="select select-bordered select-sm w-full">
+              <option value="all">全部種類</option>
+              <option value="犬">犬（狗）</option>
+              <option value="貓">貓</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-city" class="block text-xs font-medium text-base-content/70 mb-1">縣市</label>
+            <select id="filter-city" class="select select-bordered select-sm w-full">
+              <option value="all">全台縣市</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-2">
+            <label for="filter-keyword" class="block text-xs font-medium text-base-content/70 mb-1">關鍵字搜尋</label>
+            <div class="flex gap-2">
+              <input id="filter-keyword" type="search" placeholder="搜尋地點、特徵、寵物名字..." class="input input-bordered input-sm w-full" />
+              <button type="button" id="btn-reset-filters" class="btn btn-sm btn-ghost whitespace-nowrap shrink-0">清除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="reports-status-area"></div>
+
+      <!-- List View -->
+      <div id="reports-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Map View (Hidden by default) -->
+      <div id="reports-map-container" class="hidden">
+        <div id="reports-map-notice" class="text-xs text-base-content/70 mb-3"></div>
+        <div id="reports-mapbox-canvas" class="w-full h-[520px] rounded-2xl overflow-hidden border border-base-content/15"></div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.1/dist/mapbox-gl.js"></script>
+    <script type="module" src="js/app-reports.js"></script>
+  </body>
+</html>

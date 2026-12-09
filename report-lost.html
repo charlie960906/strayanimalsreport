@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>刊登走失寵物 — 浪浪回家 Stray Home</title>
+    <meta name="description" content="家中毛孩走失協尋？填寫自訂表單刊登走失資訊至 Google Forms，聯絡方式受隱私保護不公開顯示。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <header class="mb-8">
+        <p class="text-xs font-medium text-accent mb-2">走失協尋刊登</p>
+        <h1 class="font-display text-3xl font-bold">刊登走失寵物協尋</h1>
+        <p class="text-sm text-base-content/75 mt-2 leading-relaxed">
+          請詳述毛孩名字、走失日期地點與身上特徵（如項圈顏色、晶片與否、剪耳記號等）。基於個資保護原則，聯絡方式僅供平台紀錄，不會公開展示。
+        </p>
+      </header>
+
+      <div class="surface-card p-6 sm:p-8">
+        <form id="lost-report-form" novalidate class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lost-pet-name" class="block text-sm font-medium mb-1">寵物名字 <span class="text-error">*</span></label>
+              <input id="lost-pet-name" name="name" type="text" required placeholder="例如：小橘、黑糖" class="input input-bordered w-full" />
+            </div>
+            <div>
+              <label for="lost-animal-type" class="block text-sm font-medium mb-1">動物種類 <span class="text-error">*</span></label>
+              <select id="lost-animal-type" name="animalType" required class="select select-bordered w-full">
+                <option value="">請選擇動物種類</option>
+                <option value="狗">狗（犬）</option>
+                <option value="貓">貓</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lost-date" class="block text-sm font-medium mb-1">走失日期 <span class="text-error">*</span></label>
+              <input id="lost-date" name="date" type="date" required class="input input-bordered w-full" />
+            </div>
+            <div>
+              <label for="lost-city" class="block text-sm font-medium mb-1">縣市 <span class="text-error">*</span></label>
+              <select id="lost-city" name="city" required class="select select-bordered w-full">
+                <option value="">請選擇縣市</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="lost-location" class="block text-sm font-medium mb-1">走失地點或最後目擊處 <span class="text-error">*</span></label>
+            <div class="flex gap-2">
+              <input id="lost-location" name="location" type="text" required placeholder="例如：板橋區文化路二段近江子翠站" class="input input-bordered w-full" />
+              <button type="button" id="lost-geo-btn" title="帶入目前 GPS 座標" class="btn btn-outline btn-square shrink-0">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="lost-features" class="block text-sm font-medium mb-1">毛色、性別、體型與辨識特徵 <span class="text-error">*</span></label>
+            <textarea id="lost-features" name="features" rows="3" required placeholder="例如：公橘白貓、已結紮無剪耳、膽小怕生、有植入晶片..." class="textarea textarea-bordered w-full"></textarea>
+          </div>
+
+          <div>
+            <label for="lost-photo" class="block text-sm font-medium mb-1">照片網址（選填）</label>
+            <input id="lost-photo" name="photo" type="url" placeholder="https://..." class="input input-bordered w-full" />
+          </div>
+
+          <div>
+            <label for="lost-contact" class="block text-sm font-medium mb-1">飼主聯絡方式（僅供內部聯繫，絕不公開顯示） <span class="text-error">*</span></label>
+            <input id="lost-contact" name="contact" type="text" required placeholder="手機號碼、LINE ID 或 Email" class="input input-bordered w-full" />
+          </div>
+
+          <div id="lost-form-feedback"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <a href="index.html" class="btn btn-ghost">返回首頁</a>
+            <button type="submit" id="lost-submit-btn" class="btn btn-secondary min-w-[160px]">送出走失協尋</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <!-- 第三方套件（CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="js/app-report-lost.js"></script>
+  </body>
+</html>

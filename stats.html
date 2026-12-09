@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>浪浪回家 Stray Home</title>
+    <meta name="description" content="分析全國動物收容公告之動物種類、性別、縣市、品種、入所天數與每月入所趨勢。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-medium text-secondary mb-1">全國動物收容管理系統資料分析</p>
+          <h1 class="font-display text-3xl font-bold">政府收容統計</h1>
+          <p class="text-sm text-base-content/70 mt-1">本頁僅統計政府「全國收容公告」試算表資料，與本站民眾通報統計分開計算。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <select id="gov-stats-scope" class="select select-bordered select-sm">
+            <option value="all">全部收容公告</option>
+            <option value="open">僅開放認養動物</option>
+          </select>
+          <select id="gov-stats-city" class="select select-bordered select-sm">
+            <option value="all">全台縣市</option>
+          </select>
+          <a href="stats-reports.html" class="btn btn-sm btn-outline whitespace-nowrap">查看本站通報統計</a>
+        </div>
+      </div>
+
+      <div id="gov-stats-error"></div>
+
+      <!-- Summary KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="surface-card p-5">
+          <p class="text-xs text-base-content/65">統計總筆數</p>
+          <p id="gs-kpi-total" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1">—</p>
+        </div>
+        <div class="surface-card p-5">
+          <p class="text-xs text-base-content/65">適合／開放認養</p>
+          <p id="gs-kpi-open" class="text-2xl sm:text-3xl font-bold tabular-nums text-secondary mt-1">—</p>
+        </div>
+        <div class="surface-card p-5">
+          <p class="text-xs text-base-content/65">平均入所天數</p>
+          <p id="gs-kpi-avg-days" class="text-2xl sm:text-3xl font-bold tabular-nums text-primary mt-1">—</p>
+        </div>
+        <div class="surface-card p-5">
+          <p class="text-xs text-base-content/65">涵蓋縣市數</p>
+          <p id="gs-kpi-cities" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1">—</p>
+        </div>
+      </div>
+
+      <!-- 6 Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">動物種類分布</h2>
+          <div class="h-72"><canvas id="chart-gov-type"></canvas></div>
+        </section>
+
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">動物性別分布</h2>
+          <div class="h-72"><canvas id="chart-gov-sex"></canvas></div>
+        </section>
+
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">各縣市收容數量（前 12 名）</h2>
+          <div class="h-80"><canvas id="chart-gov-city"></canvas></div>
+        </section>
+
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">常見品種／物種分布（前 10 名）</h2>
+          <div class="h-80"><canvas id="chart-gov-breed"></canvas></div>
+        </section>
+
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">入所天數區間分布</h2>
+          <div class="h-72"><canvas id="chart-gov-days"></canvas></div>
+        </section>
+
+        <section class="surface-card p-5">
+          <h2 class="font-display text-lg font-bold mb-4">每月入所數量趨勢（近 12 個月）</h2>
+          <div class="h-72"><canvas id="chart-gov-monthly"></canvas></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <!-- 第三方套件（CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script type="module" src="js/app-stats.js"></script>
+  </body>
+</html>

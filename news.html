@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>動保最新消息 — 浪浪回家 Stray Home</title>
+    <meta name="description" content="串接新文易數 API 即時抓取台灣動保、認養與流浪動物相關新聞，支援 DataTables 搜尋、排序與分頁。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- daisyUI 元件樣式 + Tailwind CSS（瀏覽器 CDN 版，不需 Node.js 建置） -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3/daisyui.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link href="https://cdn.jsdelivr.net/npm/datatables.net-dt@3.1.6/css/dataTables.dataTables.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('strayhome-theme') === 'strayhomedark' ? 'strayhomedark' : 'strayhome';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'strayhomedark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+    <div id="site-header"></div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-medium text-secondary mb-1">新文易數即時動保輿情聚合</p>
+          <h1 class="font-display text-3xl font-bold">動保最新消息</h1>
+          <p class="text-sm text-base-content/70 mt-1">即時抓取台灣媒體動保、認養與流浪動物新聞，支援全文檢索、欄位排序與分頁。資料來源：新文易數 tag.observe.tw</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <select id="news-media-filter" class="select select-bordered select-sm">
+            <option value="all">全部媒體</option>
+          </select>
+          <button type="button" id="news-refresh-btn" class="btn btn-sm btn-outline whitespace-nowrap">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>重新抓取</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="news-error-area"></div>
+
+      <div class="surface-card p-4 sm:p-6 overflow-x-auto">
+        <table id="news-datatable" class="display w-full text-left">
+          <thead>
+            <tr>
+              <th>發布時間</th>
+              <th>媒體來源</th>
+              <th>新聞標題與摘要</th>
+              <th>相關標籤</th>
+              <th>連結</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <!-- 第三方套件（CDN） -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.1.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/datatables.net@3.1.6/js/dataTables.min.js"></script>
+    <script type="module" src="js/app-news.js"></script>
+  </body>
+</html>
