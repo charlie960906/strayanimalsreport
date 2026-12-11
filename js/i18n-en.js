@@ -208,6 +208,7 @@ export const EN_DICT = {
   '載入政府開放認養資料中...': 'Loading government adoption data...',
   '正在從全國收容公告載入開放認養動物...': 'Loading adoptable animals from the national shelter notices...',
   '點擊「轉動緣分轉盤」隨機抽選一位待認養毛孩': 'Click “Spin the wheel” to draw a random adoptable animal',
+  '轉動轉盤後，這裡會顯示你的有緣毛孩': 'Spin the wheel to see your match here',
   '目前無開放認養資料': 'No adoption data available',
   '無法載入政府開放認養資料': 'Could not load government adoption data',
   '無法載入轉盤資料': 'Could not load wheel data',

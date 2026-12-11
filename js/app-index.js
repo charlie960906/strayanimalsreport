@@ -200,6 +200,16 @@ function renderSelectedWheelPet(pet) {
   initIcons();
 }
 
+function clearWheelResultCard() {
+  state.selectedPet = null;
+  const card = document.getElementById('wheel-result-card');
+  if (card) {
+    card.innerHTML = `<p class="text-sm text-base-content/50">轉動轉盤後，這裡會顯示你的有緣毛孩</p>`;
+  }
+  const hint = document.getElementById('wheel-hint');
+  if (hint) hint.textContent = '點擊「轉動緣分轉盤」隨機抽選一位待認養毛孩';
+}
+
 function pickWheelCandidates(allOpen) {
   if (!allOpen || allOpen.length === 0) return [];
   const shuffled = [...allOpen];
@@ -279,16 +289,16 @@ async function loadAdoptAndWheel() {
     state.wheelCandidates = pickWheelCandidates(openPets);
     if (state.wheelCandidates.length > 0) {
       drawRouletteWheel(state.wheelCandidates);
-      renderSelectedWheelPet(state.wheelCandidates[0]);
-      if (hint) hint.textContent = '點擊「轉動緣分轉盤」隨機抽選一位待認養毛孩';
+      clearWheelResultCard();
     } else {
       if (hint) hint.textContent = '目前無開放認養資料';
     }
 
     document.getElementById('btn-reload-wheel')?.addEventListener('click', () => {
+      if (state.isSpinning) return;
       state.wheelCandidates = pickWheelCandidates(openPets);
       drawRouletteWheel(state.wheelCandidates);
-      if (state.wheelCandidates[0]) renderSelectedWheelPet(state.wheelCandidates[0]);
+      clearWheelResultCard();
     });
   } catch (err) {
     if (errEl) errEl.innerHTML = renderErrorAlert(err.message || '無法載入政府開放認養資料');
