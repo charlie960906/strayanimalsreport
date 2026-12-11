@@ -252,7 +252,7 @@ export function initPageShell({ activePage = '' } = {}) {
               <span>${isEnglish ? '中文' : 'EN'}</span>
             </button>
             <button type="button" data-theme-toggle aria-label="切換深淺色模式" class="btn btn-ghost btn-sm btn-square shrink-0"></button>
-            <a href="report-found.html" class="btn btn-primary btn-sm whitespace-nowrap shrink-0 hidden sm:inline-flex">通報發現</a>
+            <a href="report-found.html" class="btn btn-primary btn-sm whitespace-nowrap shrink-0 hidden sm:inline-flex">通報與刊登</a>
             <button type="button" id="mobile-menu-toggle" aria-label="開啟選單" aria-expanded="false" class="btn btn-ghost btn-sm btn-square lg:hidden shrink-0">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
