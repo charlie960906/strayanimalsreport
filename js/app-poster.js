@@ -79,7 +79,7 @@ function renderPoster(item) {
       </div>
     </footer>
 
-    <p class="poster-credit">浪浪回家 Stray Home · 台灣流浪動物公益通報平台</p>
+    <p class="poster-credit">浪浪回家 Stray Home · 台灣流浪動物通報平台</p>
   `;
 
   initIcons();

@@ -1,7 +1,7 @@
 // 浪浪回家 Service Worker（PWA）
 // 策略：網站自己的頁面與程式「網路優先」，離線時改用快取；CDN 套件與字型「快取優先」。
 // Google Sheets、新聞、天氣等即時資料不快取，避免顯示過期資料。
-const VERSION = 'strayhome-v2';
+const VERSION = 'strayhome-v12';
 const SHELL_CACHE = `${VERSION}-shell`;
 const CDN_CACHE = `${VERSION}-cdn`;
 

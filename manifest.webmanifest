@@ -1,7 +1,7 @@
 {
   "name": "浪浪回家 Stray Home",
   "short_name": "浪浪回家",
-  "description": "台灣流浪動物公益通報、走失協尋與公立收容所資訊平台",
+  "description": "台灣流浪動物通報、走失協尋與公立收容所資訊平台",
   "lang": "zh-Hant-TW",
   "start_url": "index.html",
   "scope": "./",

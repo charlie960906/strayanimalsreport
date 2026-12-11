@@ -3,7 +3,7 @@
 export const SITE_CONFIG = {
   brandName: '浪浪回家',
   brandEn: 'Stray Home',
-  tagline: '台灣流浪動物公益通報、協尋與公立收容資訊平台',
+  tagline: '台灣流浪動物通報、協尋與公立收容資訊平台',
   youtubeVideos: [
     {
       id: 'aCRzgAWj7nI',

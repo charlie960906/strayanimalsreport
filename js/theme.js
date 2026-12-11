@@ -4,6 +4,8 @@ import { SITE_CONFIG } from './config.js';
 import { isEnglish, toggleLang, t } from './i18n.js';
 import { getFavorites, isFavorite, toggleFavorite, favoriteKey } from './favorites.js';
 import { buildAddressQuery } from './geocode.js';
+import { initAiChat } from './ai-chat.js';
+import { renderGolden72Badge } from './golden72.js';
 
 const THEME_STORAGE_KEY = 'strayhome-theme';
 
@@ -216,6 +218,7 @@ export function initPageShell({ activePage = '' } = {}) {
           </a>
 
           <nav aria-label="主導覽列" class="hidden lg:flex items-center gap-6 text-sm font-medium text-base-content/80">
+            <a href="index.html" class="whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors ${activePage === 'index.html' ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">首頁</a>
             <a href="map.html" class="whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors ${activePage === 'map.html' ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">探索地圖</a>
             <a href="adopt.html" class="whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors ${activePage === 'adopt.html' ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">待領養</a>
             <a href="shelters.html" class="whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors ${activePage === 'shelters.html' || activePage === 'shelter.html' ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">收容所</a>
@@ -235,7 +238,6 @@ export function initPageShell({ activePage = '' } = {}) {
                 ).join('')}
               </div>
             </div>
-            <a href="report-lost.html" class="whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors ${activePage === 'report-lost.html' ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">刊登走失</a>
           </nav>
 
           <div class="flex items-center gap-2.5 shrink-0">
@@ -255,7 +257,7 @@ export function initPageShell({ activePage = '' } = {}) {
           </div>
         </div>
 
-        <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-base-content/10 bg-base-100 px-4 py-4 space-y-1">
+        <div id="mobile-nav-drawer" class="hidden lg:hidden absolute left-0 right-0 top-full z-50 max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-b border-base-content/10 bg-base-100 shadow-xl px-4 py-4 space-y-1">
           <a href="index.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'index.html' ? 'bg-base-200 text-primary font-semibold' : ''}">首頁</a>
           <a href="map.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'map.html' ? 'bg-base-200 text-primary font-semibold' : ''}">探索地圖</a>
           <a href="adopt.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'adopt.html' ? 'bg-base-200 text-primary font-semibold' : ''}">政府待領養動物</a>
@@ -294,10 +296,18 @@ export function initPageShell({ activePage = '' } = {}) {
     const mobileToggle = document.getElementById('mobile-menu-toggle');
     const mobileDrawer = document.getElementById('mobile-nav-drawer');
     if (mobileToggle && mobileDrawer) {
-      mobileToggle.addEventListener('click', () => {
+      mobileToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
         const isHidden = mobileDrawer.classList.contains('hidden');
         mobileDrawer.classList.toggle('hidden', !isHidden);
         mobileToggle.setAttribute('aria-expanded', String(isHidden));
+      });
+      // 點選單外的地方就收起（選單浮在內容上方，不會把頁面往下推）
+      document.addEventListener('click', (e) => {
+        if (!mobileDrawer.classList.contains('hidden') && !mobileDrawer.contains(e.target)) {
+          mobileDrawer.classList.add('hidden');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        }
       });
     }
   }
@@ -305,7 +315,7 @@ export function initPageShell({ activePage = '' } = {}) {
   if (footerMount) {
     footerMount.innerHTML = `
       <footer class="border-t border-base-content/10 bg-base-200/70 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div class="md:col-span-1">
               <a href="index.html" class="font-display text-xl font-bold text-base-content">${escapeHtml(SITE_CONFIG.brandName)}</a>
@@ -342,13 +352,13 @@ export function initPageShell({ activePage = '' } = {}) {
               </ul>
               <div class="mt-4 text-xs text-base-content/60 space-y-1 leading-relaxed">
                 <p>領養請親臨各公立收容所現場評估互動，本平台不設置線上認養申請表。</p>
-                <p>民眾通報之聯絡方式依個資保護原則不公開顯示。</p>
+                <p>民眾通報的聯絡方式由通報人提供並公開顯示，請僅用於協尋聯繫。</p>
               </div>
             </div>
           </div>
 
-          <div class="border-t border-base-content/10 mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-base-content/60">
-            <p>© ${new Date().getFullYear()} 浪浪回家 Stray Home · 台灣流浪動物公益資訊平台</p>
+          <div class="site-footer-bottom border-t border-base-content/10 mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-base-content/60">
+            <p>© ${new Date().getFullYear()} 浪浪回家 Stray Home · 台灣流浪動物資訊平台</p>
             <p>資料串接：Google Sheets 公開資料 · 新文易數 tag.observe.tw · Mapbox</p>
           </div>
         </div>
@@ -367,6 +377,7 @@ export function initPageShell({ activePage = '' } = {}) {
   updateFavoriteCount();
   installFavoriteHandler();
   installBackToTop();
+  initAiChat();
   registerServiceWorker();
   initIcons();
 }
@@ -502,6 +513,7 @@ export function renderReportCard(item) {
     <article class="surface-card surface-card-hover overflow-hidden flex flex-col relative">
       <a href="${detailUrl}" class="block relative bg-base-200 overflow-hidden">
         ${renderAnimalPhoto(item.photoUrl, item.animalType, item.name, 'w-full h-52 object-cover')}
+        ${item.source === 'lost' ? `<div class="absolute left-3 bottom-3">${renderGolden72Badge(item)}</div>` : ''}
       </a>
       ${renderFavoriteButton({ source: item.source, id: item.id, name: item.name, animalType: item.animalType, photoUrl: item.photoUrl, subtitle: `${item.sourceLabel} · ${item.city || ''}`.trim() })}
       <div class="p-5 flex-1 flex flex-col">

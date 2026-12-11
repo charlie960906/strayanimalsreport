@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>通報路上發現 — 浪浪回家 Stray Home</title>
-    <meta name="description" content="在路上發現流浪狗貓或受傷迷途動物？填寫自訂通報表單直接送出至 Google Forms，聯絡方式不公開顯示。" />
+    <meta name="description" content="在路上發現流浪狗貓或受傷迷途動物？填寫自訂通報表單直接送出至 Google Forms。" />
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#D96B27" />
     <link rel="icon" type="image/png" href="icons/favicon-48.png" />
@@ -31,19 +31,31 @@
       })();
     </script>
   </head>
-  <body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+  <body data-report-type="found" class="bg-base-100 text-base-content min-h-screen flex flex-col">
     <div id="site-header"></div>
 
     <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <header class="mb-8">
-        <p class="text-xs font-medium text-primary mb-2">民眾目擊通報</p>
-        <h1 class="font-display text-3xl font-bold">通報路上發現的浪浪</h1>
-        <p class="text-sm text-base-content/75 mt-2 leading-relaxed">
-          請填寫動物出現的日期、縣市地點與外觀特徵。送出後會直接記錄至系統表單；您的聯絡方式屬於個人資料，本網站<strong>絕不公開顯示</strong>。
-        </p>
+      <header class="mb-8 flex flex-col-reverse sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div data-report-intro="found">
+          <p class="text-xs font-medium text-primary mb-2">民眾目擊通報</p>
+          <h1 class="font-display text-3xl font-bold">通報路上發現的浪浪</h1>
+          <p class="text-sm text-base-content/75 mt-2 leading-relaxed report-intro">
+            請填寫動物出現的日期、縣市地點與外觀特徵。送出後會直接記錄至系統表單；您填寫的聯絡方式會公開顯示在通報詳細頁，方便知道線索的民眾與您聯繫。
+          </p>
+        </div>
+        <nav aria-label="切換通報類型" class="join shrink-0 self-start shadow-sm">
+          <a href="report-found.html" data-report-switch="found" class="btn btn-sm join-item gap-1.5 btn-primary" aria-current="page">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span>通報發現</span>
+          </a>
+          <a href="report-lost.html" data-report-switch="lost" class="btn btn-sm join-item gap-1.5 btn-ghost bg-base-200/60">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span>刊登走失</span>
+          </a>
+        </nav>
       </header>
 
-      <div class="surface-card p-6 sm:p-8">
+      <div data-report-card="found" class="surface-card p-6 sm:p-8">
         <form id="found-report-form" novalidate class="space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -91,7 +103,7 @@
           </div>
 
           <div>
-            <label for="found-contact" class="block text-sm font-medium mb-1">通報人聯絡方式（僅供內部聯繫，絕不公開顯示） <span class="text-error">*</span></label>
+            <label for="found-contact" class="block text-sm font-medium mb-1">通報人聯絡方式（會公開顯示在通報頁面） <span class="text-error">*</span></label>
             <input id="found-contact" name="contact" type="text" required placeholder="手機號碼、LINE ID 或 Email" class="input input-bordered w-full" />
           </div>
 
@@ -108,6 +120,6 @@
     <div id="site-footer"></div>
     <!-- 第三方套件（CDN） -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@1.89.0/dist/umd/lucide.min.js"></script>
-    <script type="module" src="js/app-report-found.js"></script>
+    <script type="module" src="js/app-report.js"></script>
   </body>
 </html>

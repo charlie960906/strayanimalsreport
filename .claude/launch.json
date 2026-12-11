@@ -4,8 +4,45 @@
     {
       "name": "strayhome-static",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "5510"],
-      "port": 5510
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5520"
+      ],
+      "port": 5520
+    },
+    {
+      "name": "strayhome-static-alt",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5537"
+      ],
+      "port": 5537,
+      "autoPort": false
+    },
+    {
+      "name": "strayhome-static-3",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5541"
+      ],
+      "port": 5541,
+      "autoPort": false
+    },
+    {
+      "name": "strayhome-static-4",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5563"
+      ],
+      "port": 5563,
+      "autoPort": false
     }
   ]
 }

@@ -52,7 +52,14 @@ export function t(str) {
   return out === null ? str : lead + out + trail;
 }
 
+// AI 回覆等標了 data-no-i18n 的區塊不做字典翻譯
+function inNoTranslateZone(node) {
+  const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+  return Boolean(el?.closest?.('[data-no-i18n]'));
+}
+
 function translateTextNode(node) {
+  if (inNoTranslateZone(node)) return;
   const value = node.nodeValue;
   if (!value || !CJK.test(value)) return;
   const next = t(value);

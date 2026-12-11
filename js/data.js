@@ -235,7 +235,7 @@ function formatGvizDate(val) {
   return s;
 }
 
-// 1. 讀取「通報發現」— 嚴格過濾聯絡方式（不公開個資）
+// 1. 讀取「通報發現」（含聯絡方式，顯示在詳細頁）
 export async function fetchFoundReports(options = {}) {
   const rows = await fetchSheetRecords(GOOGLE_SHEETS.foundReports, options);
   const items = rows.map((row, idx) => {
@@ -258,6 +258,7 @@ export async function fetchFoundReports(options = {}) {
       location: rawLocation,
       features: String(row['特徵'] || '').trim(),
       photoUrl: sanitizeImageUrl(row['照片']),
+      contact: String(row['聯絡方式'] || '').trim(),
       hasContact: Boolean(String(row['聯絡方式'] || '').trim()),
       // 有經緯度就用；沒有的話由 geocodeReportItems 依「縣市＋地點」查詢後補上
       ...coords,
@@ -266,7 +267,7 @@ export async function fetchFoundReports(options = {}) {
   return geocodeReportItems(await localizeReportItems(items));
 }
 
-// 2. 讀取「刊登走失」— 嚴格過濾聯絡方式（不公開個資）
+// 2. 讀取「刊登走失」（含聯絡方式，顯示在詳細頁）
 export async function fetchLostReports(options = {}) {
   const rows = await fetchSheetRecords(GOOGLE_SHEETS.lostReports, options);
   const items = rows.map((row, idx) => {
@@ -288,6 +289,7 @@ export async function fetchLostReports(options = {}) {
       location: rawLocation,
       features: String(row['特徵'] || '').trim(),
       photoUrl: sanitizeImageUrl(row['照片']),
+      contact: String(row['聯絡方式'] || '').trim(),
       hasContact: Boolean(String(row['聯絡方式'] || '').trim()),
       // 有經緯度就用；沒有的話由 geocodeReportItems 依「縣市＋地點」查詢後補上
       ...coords,

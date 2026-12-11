@@ -21,12 +21,27 @@ import {
   shareLink,
 } from './theme.js';
 import { govPetSnapshot, reportSnapshot } from './favorites.js';
+import { renderGolden72Panel } from './golden72.js';
 
 let currentShareText = '';
 
 initPageShell({ activePage: 'pet.html' });
 
 let mapInstance = null;
+
+// 聯絡方式：Email 與電話做成可點的連結，其他（例如 LINE ID）顯示文字
+function renderContact(contact) {
+  const text = String(contact || '').trim();
+  if (!text) return '<span class="text-base-content/60 font-normal">未提供聯絡方式</span>';
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
+    return `<a href="mailto:${escapeHtml(text)}" class="link link-primary">${escapeHtml(text)}</a>`;
+  }
+  const digits = text.replace(/[\s()-]/g, '');
+  if (/^\+?\d{8,15}$/.test(digits)) {
+    return `<a href="tel:${digits}" class="link link-primary tabular-nums">${escapeHtml(text)}</a>`;
+  }
+  return escapeHtml(text);
+}
 
 function renderMapBoxIfCoords(containerId, lon, lat, color, label) {
   if (lon === null || lat === null || !Number.isFinite(lon) || !Number.isFinite(lat)) {
@@ -216,6 +231,8 @@ function renderCommunityPet(item) {
           <h1 class="font-display text-3xl font-bold">${escapeHtml(item.name)}</h1>
         </div>
 
+        ${item.source === 'lost' ? renderGolden72Panel(item) : ''}
+
         <dl class="divide-y divide-base-content/10 text-sm">
           <div class="py-3 grid grid-cols-3 gap-3">
             <dt class="text-base-content/65">${item.source === 'lost' ? '走失日期' : '發現日期'}</dt>
@@ -242,7 +259,7 @@ function renderCommunityPet(item) {
           }
           <div class="py-3 grid grid-cols-3 gap-3">
             <dt class="text-base-content/65">聯絡方式</dt>
-            <dd class="col-span-2 text-base-content/70">依個人資料保護原則，通報人／飼主聯絡方式不公開顯示。</dd>
+            <dd class="col-span-2 font-medium break-all">${renderContact(item.contact)}</dd>
           </div>
         </dl>
 

@@ -2,6 +2,32 @@
 export const EN_DICT = {
   // ── 共用：導覽列、頁尾、按鈕 ──
   '浪浪回家': 'Stray Home',
+  // ── AI 智慧問答 ──
+  'AI 智慧問答': 'AI Assistant',
+  '開啟 AI 智慧問答': 'Open AI assistant',
+  '清除對話': 'Clear chat',
+  '更換金鑰': 'Change key',
+  '關閉': 'Close',
+  '送出': 'Send',
+  '輸入你的問題…': 'Type your question…',
+  '輸入你的問題': 'Type your question',
+  '儲存並開始': 'Save and start',
+  'AI 問答使用 Google 的 Gemini 模型。請貼上你自己的 Gemini API 金鑰後開始使用。': 'The AI assistant uses Google Gemini. Paste your own Gemini API key to start.',
+  '金鑰只會存在這台裝置的瀏覽器，不會傳給本站，只用來直接連線 Google Gemini。': 'Your key stays in this browser only. It is never sent to this site, only directly to Google Gemini.',
+  '使用額度算在金鑰所屬的 Google 帳戶。請勿在公用電腦上儲存金鑰。': 'Usage counts against the Google account that owns the key. Do not save your key on a shared computer.',
+  '金鑰可到': 'Get a free key at',
+  '免費申請。': '.',
+  'AI 回答僅供參考，實際規定請以收容所及動保處公告為準。': 'AI answers are for reference only. Follow official shelter and animal protection office notices.',
+  '你好！我是浪浪回家的 AI 小幫手，可以問我通報、走失協尋、領養或收容所的問題。': 'Hi! I am the Stray Home AI assistant. Ask me about reporting strays, finding lost pets, adoption or shelters.',
+  '路上撿到狗狗該怎麼辦？': 'I found a stray dog. What should I do?',
+  '我的貓走失了，要怎麼找？': 'My cat is lost. How do I find it?',
+  '領養前要準備什麼？': 'What should I prepare before adopting?',
+  '台北市的收容所在哪裡？': 'Where are the shelters in Taipei?',
+  '金鑰無效或已失效，請重新輸入。': 'The key is invalid or expired. Please enter it again.',
+  '連不上 AI 服務，請確認網路連線。': 'Cannot reach the AI service. Check your connection.',
+  '這把金鑰沒有使用 Gemini API 的權限，請到 Google AI Studio 確認。': 'This key has no access to the Gemini API. Check it in Google AI Studio.',
+  '請求太頻繁或免費額度已用完，請稍後再試。': 'Too many requests or free quota used up. Please try again later.',
+  '找不到可用的 Gemini 模型，請稍後再試。': 'No available Gemini model found. Please try again later.',
   '浪浪回家 Stray Home': 'Stray Home',
   '主導覽列': 'Main navigation',
   '切換深淺色模式': 'Toggle light / dark mode',
@@ -14,6 +40,8 @@ export const EN_DICT = {
   '收容所': 'Shelters',
   '統計與資訊': 'Stats & Info',
   '刊登走失': 'Lost Pet',
+  '通報與刊登': 'Report & Post',
+  '切換通報類型': 'Switch report type',
   '通報發現': 'Report Found',
   '政府待領養動物': 'Government Adoptable Animals',
   '全台公立收容所': 'Public Shelters in Taiwan',
@@ -41,8 +69,8 @@ export const EN_DICT = {
   '動保最新消息': 'Animal Welfare News',
   '領養請親臨各公立收容所現場評估互動，本平台不設置線上認養申請表。':
     'To adopt, please visit a public shelter in person to meet the animal. This site does not take online adoption applications.',
-  '民眾通報之聯絡方式依個資保護原則不公開顯示。': 'Contact details in public reports are kept private and never displayed.',
-  '浪浪回家 Stray Home · 台灣流浪動物公益資訊平台': 'Stray Home · Taiwan stray animal welfare platform',
+  '民眾通報的聯絡方式由通報人提供並公開顯示，請僅用於協尋聯繫。': 'Contact details in reports are provided and published by the reporter; please use them only to help reunite animals.',
+  '浪浪回家 Stray Home · 台灣流浪動物資訊平台': 'Stray Home · Taiwan stray animal information platform',
   '資料串接：Google Sheets 公開資料 · 新文易數 tag.observe.tw · Mapbox':
     'Data sources: Google Sheets public data · tag.observe.tw · Mapbox',
   '重新整理': 'Refresh',
@@ -159,8 +187,8 @@ export const EN_DICT = {
   '連江縣': 'Lienchiang County',
 
   // ── 首頁 ──
-  '浪浪回家 Stray Home — 台灣流浪動物公益通報與認養平台': 'Stray Home — Taiwan Stray Animal Reporting & Adoption Platform',
-  '台灣流浪動物公益協尋與公立收容資訊平台': 'Taiwan stray animal search & public shelter information platform',
+  '浪浪回家 Stray Home — 台灣流浪動物通報與認養平台': 'Stray Home — Taiwan Stray Animal Reporting & Adoption Platform',
+  '台灣流浪動物協尋與公立收容資訊平台': 'Taiwan stray animal search & public shelter information platform',
   '讓每一隻在外徘徊的毛孩，都被安全看見並找到回家的路': 'Help every wandering animal be seen safely and find its way home',
   '在街角發現需要協助的浪浪，或是心愛的寵物意外走失？透過即時通報協尋、全國公立動物之家認養資料與互動地圖，我們一起縮短牠們等待的時間。':
     'Found a stray that needs help, or lost a beloved pet? With live reports, nationwide public shelter adoption data and an interactive map, we can shorten their wait together.',
@@ -172,8 +200,8 @@ export const EN_DICT = {
   '全國公立收容所適合認養': 'Adoptable at public shelters nationwide',
   '各縣市動物之家據點': 'Animal shelters across all cities',
   '本站即時通報與協尋': 'Latest Reports & Lost Pets',
-  '同步自 Google Sheets 民眾通報資料，聯絡方式受隱私保護不公開顯示。':
-    'Synced from public reports in Google Sheets. Contact details are kept private.',
+  '同步自 Google Sheets 民眾通報資料。':
+    'Synced from public reports in Google Sheets.',
   '查看全部通報與協尋': 'View all reports',
   '緣分推薦轉盤': 'Lucky Match Wheel',
   '從政府全國收容公告「開放認養」名單中隨機抽出 6 位毛孩，轉動轉盤遇見你的有緣浪浪。':
@@ -433,7 +461,7 @@ export const EN_DICT = {
   '縣市與地點': 'City & location',
   '外觀特徵': 'Appearance',
   '聯絡方式': 'Contact',
-  '依個人資料保護原則，通報人／飼主聯絡方式不公開顯示。': 'To protect privacy, the reporter’s or owner’s contact details are not shown.',
+  '未提供聯絡方式': 'No contact provided',
   'Google Maps 檢視地點': 'View on Google Maps',
   '缺少動物識別編號': 'Missing animal ID',
   '請從首頁或待領養頁面點選任一動物卡片進入查看詳細資料。': 'Please open an animal card from the home or adoption page to see details.',
@@ -452,9 +480,8 @@ export const EN_DICT = {
   '通報路上發現 — 浪浪回家 Stray Home': 'Report a Stray — Stray Home',
   '民眾目擊通報': 'Sighting report',
   '通報路上發現的浪浪': 'Report a Stray You Found',
-  '請填寫動物出現的日期、縣市地點與外觀特徵。送出後會直接記錄至系統表單；您的聯絡方式屬於個人資料，本網站':
-    'Fill in the date, location and appearance of the animal. Your report is saved to our form; your contact details are personal data and this site will',
-  '絕不公開顯示': 'never display them publicly',
+  '請填寫動物出現的日期、縣市地點與外觀特徵。送出後會直接記錄至系統表單；您填寫的聯絡方式會公開顯示在通報詳細頁，方便知道線索的民眾與您聯繫。':
+    'Fill in the date, location and appearance of the animal. Your report is saved to our form; the contact you enter is shown publicly on the report page so people with leads can reach you.',
   '請選擇動物種類': 'Select an animal',
   '請選擇縣市': 'Select a city',
   '詳細地點或地標': 'Exact location or landmark',
@@ -464,7 +491,7 @@ export const EN_DICT = {
   '例如：黃色中型米克斯、戴紅色項圈、右耳有剪耳、親人可靠近...': 'e.g. tan medium mixed breed, red collar, ear-tipped right ear, friendly...',
   '照片網址（選填）': 'Photo URL (optional)',
   '請填入公開可讀取的圖片連結（http:// 或 https://）。': 'Enter a publicly accessible image link (http:// or https://).',
-  '通報人聯絡方式（僅供內部聯繫，絕不公開顯示）': 'Your contact (for internal use only, never shown publicly)',
+  '通報人聯絡方式（會公開顯示在通報頁面）': 'Your contact (shown publicly on the report page)',
   '手機號碼、LINE ID 或 Email': 'Phone, LINE ID or email',
   '送出發現通報': 'Submit report',
   '您的瀏覽器不支援定位功能': 'Your browser does not support geolocation',
@@ -474,35 +501,35 @@ export const EN_DICT = {
   '請填寫發現地點或地標': 'Please enter the location or a landmark',
   '請描述外觀特徵或現場狀況（至少 4 個字）': 'Please describe the animal or situation (at least 4 characters)',
   '照片網址需為 http:// 或 https:// 開頭': 'Photo URL must start with http:// or https://',
-  '請填寫聯絡方式（僅供內部聯繫，不會公開顯示）': 'Please enter your contact (internal use only, never shown)',
+  '請填寫聯絡方式（會公開顯示在通報頁面）': 'Please enter your contact (shown publicly on the report page)',
   '請修正以下欄位：': 'Please fix these fields:',
   '送出中...': 'Submitting...',
   '發現通報已成功送出至 Google Forms！': 'Your report was submitted to Google Forms!',
-  '感謝您的熱心協助，資料將同步至通報試算表；您的聯絡方式受個資保護不會對外公開。':
-    'Thank you for helping! Your report will sync to the report sheet; your contact details stay private.',
+  '感謝您的熱心協助，資料將同步至通報試算表，聯絡方式會顯示在通報詳細頁。':
+    'Thank you for helping! Your report will sync to the report sheet, and your contact will be shown on the report page.',
   '發現通報送出成功': 'Report submitted',
   '請檢查網路連線後重試': 'Please check your connection and try again',
   '刊登走失寵物 — 浪浪回家 Stray Home': 'Post a Lost Pet — Stray Home',
   '走失協尋刊登': 'Lost pet post',
   '刊登走失寵物協尋': 'Post a Lost Pet',
-  '請詳述毛孩名字、走失日期地點與身上特徵（如項圈顏色、晶片與否、剪耳記號等）。基於個資保護原則，聯絡方式僅供平台紀錄，不會公開展示。':
-    'Describe your pet’s name, when and where it was lost, and identifying features (collar color, microchip, ear tip, etc.). Your contact details are kept on record only and never shown publicly.',
+  '請詳述毛孩名字、走失日期地點與身上特徵（如項圈顏色、晶片與否、剪耳記號等）。您填寫的聯絡方式會公開顯示在協尋詳細頁，方便看到毛孩的民眾與您聯繫。':
+    'Describe your pet’s name, when and where it was lost, and identifying features (collar color, microchip, ear tip, etc.). The contact you enter is shown publicly on the lost-pet page so people who spot your pet can reach you.',
   '寵物名字': 'Pet name',
   '例如：小橘、黑糖': 'e.g. Mango, Brownie',
   '走失地點或最後目擊處': 'Where it was lost or last seen',
   '例如：板橋區文化路二段近江子翠站': 'e.g. Wenhua Rd. Sec. 2, Banqiao, near Jiangzicui Station',
   '毛色、性別、體型與辨識特徵': 'Color, sex, size and identifying features',
   '例如：公橘白貓、已結紮無剪耳、膽小怕生、有植入晶片...': 'e.g. male orange-and-white cat, neutered, no ear tip, shy, microchipped...',
-  '飼主聯絡方式（僅供內部聯繫，絕不公開顯示）': 'Owner contact (internal use only, never shown publicly)',
+  '飼主聯絡方式（會公開顯示在協尋頁面）': 'Owner contact (shown publicly on the lost-pet page)',
   '送出走失協尋': 'Submit lost pet post',
   '請填寫寵物名字': 'Please enter your pet’s name',
   '請填寫走失日期': 'Please enter the date lost',
   '請填寫走失地點': 'Please enter where it was lost',
   '請詳述毛色與外觀特徵（至少 4 個字）': 'Please describe color and appearance (at least 4 characters)',
-  '請填寫聯絡方式（受隱私保護不會公開）': 'Please enter your contact (kept private)',
+  '請填寫聯絡方式（會公開顯示在協尋頁面）': 'Please enter your contact (shown publicly on the lost-pet page)',
   '走失協尋已成功送出至 Google Forms！': 'Your lost pet post was submitted to Google Forms!',
-  '祝毛孩早日平安回家；基於個資保護原則，您的聯絡方式不會對外公開顯示。':
-    'We hope your pet comes home safe soon. Your contact details will not be shown publicly.',
+  '祝毛孩早日平安回家；您的聯絡方式會顯示在協尋詳細頁，方便民眾與您聯繫。':
+    'We hope your pet comes home safe soon. Your contact is shown on the lost-pet page so people can reach you.',
   '走失協尋送出成功': 'Lost pet post submitted',
 
   // ── 新聞頁 ──
@@ -640,7 +667,7 @@ export const EN_DICT = {
   '查看政府公立收容所待認養動物、民眾發現通報或走失寵物協尋詳細資訊。': 'Details of shelter animals, found reports and lost pets.',
   '全國收容公告': 'National shelter notices',
   '資料來源：新文易數 tag.observe.tw': 'Source: tag.observe.tw',
-  '台灣流浪動物公益通報、協尋與公立收容資訊平台': 'Taiwan stray animal reporting, search and public shelter platform',
+  '台灣流浪動物通報、協尋與公立收容資訊平台': 'Taiwan stray animal reporting, search and public shelter platform',
   // ── 加值功能：協尋海報、收藏、分享、路線、天氣、404 ──
   '走失協尋海報': 'Lost Pet Poster',
   '返回協尋檔案': 'Back to listing',
@@ -661,7 +688,7 @@ export const EN_DICT = {
   '請勿驚嚇追趕，記下時間地點並拍照即可': 'Please don’t chase — note the time and place and take a photo',
   '掃描查看最新協尋資訊': 'Scan for the latest updates',
   '未提供照片': 'No photo provided',
-  '浪浪回家 Stray Home · 台灣流浪動物公益通報平台': 'Stray Home · Taiwan stray animal reporting platform',
+  '浪浪回家 Stray Home · 台灣流浪動物通報平台': 'Stray Home · Taiwan stray animal reporting platform',
   '目前在本機預覽，QR Code 指向本機網址，別人的手機掃了打不開。網站部署上線後再列印，QR Code 就會指向正式網址。': 'You are previewing locally, so the QR code points to a local address that other phones cannot open. Print after deploying the site so it points to the public URL.',
   '缺少協尋編號': 'Missing listing ID',
   '請從走失協尋的詳細頁面點選「製作協尋海報」進入。': 'Open this page from a lost pet listing via “Make a poster”.',
@@ -730,11 +757,44 @@ export const EN_DICT = {
   '回到首頁': 'Back to home',
   '看看待領養毛孩': 'See adoptable animals',
   '走失協尋列表': 'Lost pet listings',
+
+  // ── 走失黃金 72 小時倒數 ──
+  '走失黃金 72 小時': 'Golden 72 Hours After Loss',
+  '走失黃金 72 小時倒數': 'Golden 72-hour countdown',
+  '走失後的前 72 小時找回機率最高，請把握時間行動。': 'The first 72 hours give the best chance of finding a lost pet — act quickly.',
+  '倒數中': 'Counting down',
+  '時': 'hrs',
+  '分': 'min',
+  '秒': 'sec',
+  '黃金期已過，但仍有機會找回，請持續協尋。': 'The golden window has passed, but pets are still found — keep searching.',
+  '黃金 72 小時已經過比例': 'Share of the golden 72 hours elapsed',
+  '0–24 小時': '0–24 h',
+  '24–48 小時': '24–48 h',
+  '48–72 小時': '48–72 h',
+  '0–24 小時：就近地毯式搜尋': '0–24 h: Search the immediate area',
+  '24–48 小時：擴散協尋訊息': '24–48 h: Spread the word',
+  '48–72 小時：擴大範圍、親自確認': '48–72 h: Widen the search, check in person',
+  '黃金期已過：持續協尋': 'After 72 h: Keep searching',
+  '回到走失地點，以 1 公里為半徑來回呼喊名字，帶著牠熟悉的零食、玩具或衣物。': 'Go back to where your pet was lost and call its name within a 1 km radius, carrying familiar treats, toys or clothing.',
+  '詢問附近鄰居、店家、管理員，並請求調閱監視器畫面。': 'Ask neighbours, shops and building staff, and request CCTV footage.',
+  '在家門口放置牠的睡墊或你穿過的衣服，留下熟悉氣味。': 'Leave its bed or your worn clothes at your door so it can follow a familiar scent.',
+  '張貼協尋海報（可用本頁「製作協尋海報」），並在地區社團、社群媒體發布。': 'Put up posters (use “Make a poster” on this page) and post in local groups and social media.',
+  '致電附近的公立收容所與動物醫院，留下毛孩特徵與聯絡方式。': 'Call nearby public shelters and vets with your pet’s description and your contact details.',
+  '確認寵物晶片登記資料與手機號碼正確。': 'Make sure the microchip registration and phone number are up to date.',
+  '把搜尋範圍擴大到 3 公里，多利用清晨與深夜安靜時段尋找。': 'Widen the search to 3 km, especially in quiet early-morning and late-night hours.',
+  '親自到收容所確認，公告照片可能與實際樣貌有落差。': 'Visit shelters in person — listing photos may not look like your pet.',
+  '回報新的目擊位置，並更新協尋海報。': 'Follow up new sightings and update your poster.',
+  '過了黃金期也別放棄，許多毛孩在數週後才被找到。': 'Don’t give up — many pets are found weeks later.',
+  '每週固定到收容所確認、持續更新海報與社群貼文。': 'Check shelters weekly and keep posters and posts updated.',
+  '留意「通報發現」與地圖上的新通報是否有相似的毛孩。': 'Watch new found-pet reports and the map for a similar animal.',
+  '通報只記錄走失日期，倒數依走失日期當天 00:00 起算，僅供參考。': 'Reports only record the date lost, so the countdown starts at 00:00 that day and is approximate.',
 };
 
 
 // 帶變數的句子：[正規表示式, 取代字串或函式(match, t)]
 export const EN_PATTERNS = [
+  [/^已失蹤 (\d+) 天・請持續搜尋$/, (m) => `Missing ${m[1]} days · keep searching`],
+  [/^黃金期剩 (\d+) 小時$/, (m) => `${m[1]} h left`],
   [/^(.+) 協尋海報$/, (m) => `${m[1]} — Lost Pet Poster`],
   [/^共收藏 (\d+) 隻毛孩$/, '$1 saved'],
   [/^收藏於 (.+)$/, 'Saved $1'],
@@ -780,7 +840,8 @@ export const EN_PATTERNS = [
     return `${kind} report #${m[3]}${m[1] ? ` (${t(m[1])})` : ''}`;
   }],
   [/^走失毛孩 #(\d+)$/, 'Lost pet #$1'],
-  [/^© (\d+) 浪浪回家 Stray Home · 台灣流浪動物公益資訊平台$/, '© $1 Stray Home · Taiwan stray animal welfare platform'],
+  [/^© (\d+) 浪浪回家 Stray Home · 台灣流浪動物資訊平台$/, '© $1 Stray Home · Taiwan stray animal information platform'],
   [/^無法讀取「(.*)」資料（HTTP (\d+)）$/, 'Could not load “$1” (HTTP $2)'],
+  [/^AI 服務發生錯誤（(\d+)），請稍後再試。$/, 'AI service error ($1). Please try again later.'],
 ];
 
