@@ -208,6 +208,7 @@ export function initPageShell({ activePage = '' } = {}) {
   const footerMount = document.getElementById('site-footer');
 
   const isSubActive = NAV_SUBMENU.some((item) => item.href === activePage);
+  const isReportsActive = ['reports.html', 'pet.html', 'poster.html'].includes(activePage);
 
   if (headerMount) {
     headerMount.innerHTML = `
@@ -222,6 +223,7 @@ export function initPageShell({ activePage = '' } = {}) {
             <a href="map.html" class="whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors ${activePage === 'map.html' ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">探索地圖</a>
             <a href="adopt.html" class="whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors ${activePage === 'adopt.html' ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">待領養</a>
             <a href="shelters.html" class="whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors ${activePage === 'shelters.html' || activePage === 'shelter.html' ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">收容所</a>
+            <a href="reports.html" class="whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors ${isReportsActive ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">通報與協尋</a>
             <div class="relative" id="nav-more-wrapper">
               <button type="button" id="nav-more-btn" aria-expanded="false" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 hover:text-primary transition-colors cursor-pointer ${isSubActive ? 'text-primary font-semibold underline underline-offset-8 decoration-2' : ''}">
                 <span>統計與資訊</span>
@@ -262,6 +264,7 @@ export function initPageShell({ activePage = '' } = {}) {
           <a href="map.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'map.html' ? 'bg-base-200 text-primary font-semibold' : ''}">探索地圖</a>
           <a href="adopt.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'adopt.html' ? 'bg-base-200 text-primary font-semibold' : ''}">政府待領養動物</a>
           <a href="shelters.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'shelters.html' ? 'bg-base-200 text-primary font-semibold' : ''}">全台公立收容所</a>
+          <a href="reports.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${isReportsActive ? 'bg-base-200 text-primary font-semibold' : ''}">通報與協尋</a>
           <a href="report-found.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'report-found.html' ? 'bg-base-200 text-primary font-semibold' : ''}">通報路上發現</a>
           <a href="report-lost.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'report-lost.html' ? 'bg-base-200 text-primary font-semibold' : ''}">刊登走失寵物</a>
           <a href="favorites.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-base-200 ${activePage === 'favorites.html' ? 'bg-base-200 text-primary font-semibold' : ''}">我的收藏</a>
