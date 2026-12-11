@@ -350,10 +350,6 @@ export function initPageShell({ activePage = '' } = {}) {
                 <li><a href="timeline.html" class="hover:text-primary transition-colors">救援流程與零撲殺時間軸</a></li>
                 <li><a href="news.html" class="hover:text-primary transition-colors">動保最新消息</a></li>
               </ul>
-              <div class="mt-4 text-xs text-base-content/60 space-y-1 leading-relaxed">
-                <p>領養請親臨各公立收容所現場評估互動，本平台不設置線上認養申請表。</p>
-                <p>民眾通報的聯絡方式由通報人提供並公開顯示，請僅用於協尋聯繫。</p>
-              </div>
             </div>
           </div>
 

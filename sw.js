@@ -1,7 +1,7 @@
 // 浪浪回家 Service Worker（PWA）
 // 策略：網站自己的頁面與程式「網路優先」，離線時改用快取；CDN 套件與字型「快取優先」。
 // Google Sheets、新聞、天氣等即時資料不快取，避免顯示過期資料。
-const VERSION = 'strayhome-v12';
+const VERSION = 'strayhome-v13';
 const SHELL_CACHE = `${VERSION}-shell`;
 const CDN_CACHE = `${VERSION}-cdn`;
 
@@ -36,7 +36,17 @@ async function networkFirst(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
     // cache: 'no-cache' 讓瀏覽器每次都向伺服器確認是否有新版，改了程式立刻生效
-    const response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+    let response = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+    // Cloudflare Pages 會把 map.html 以 308 轉址到 /map；
+    // 經過轉址的回應不能直接拿來回覆「頁面導覽」請求，否則瀏覽器會顯示「無法連線到此頁面」。
+    // 這裡重新包成一個乾淨的回應再交給瀏覽器。
+    if (response.redirected) {
+      response = new Response(await response.blob(), {
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers,
+      });
+    }
     if (response.ok) cache.put(request, response.clone());
     return response;
   } catch {

@@ -67,9 +67,6 @@ export const EN_DICT = {
   '生命教育與訊息': 'Education & News',
   '救援流程與零撲殺時間軸': 'Rescue Process & No-Kill Timeline',
   '動保最新消息': 'Animal Welfare News',
-  '領養請親臨各公立收容所現場評估互動，本平台不設置線上認養申請表。':
-    'To adopt, please visit a public shelter in person to meet the animal. This site does not take online adoption applications.',
-  '民眾通報的聯絡方式由通報人提供並公開顯示，請僅用於協尋聯繫。': 'Contact details in reports are provided and published by the reporter; please use them only to help reunite animals.',
   '浪浪回家 Stray Home · 台灣流浪動物資訊平台': 'Stray Home · Taiwan stray animal information platform',
   '資料串接：Google Sheets 公開資料 · 新文易數 tag.observe.tw · Mapbox':
     'Data sources: Google Sheets public data · tag.observe.tw · Mapbox',
